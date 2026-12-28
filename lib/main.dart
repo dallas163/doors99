@@ -242,7 +242,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    key:ValueKey(index),duration:const Duration(milliseconds:1350),
    tween:Tween(begin:0.0,end:busy?1.0:0.0),
    builder:(context,t,child)=>SizedBox(height:182,width:380,child:Stack(children:[
-     Positioned.fill(child:gateScene(index,t,clock,award)),
+     Positioned.fill(child:ExcludeSemantics(child:RepaintBoundary(child:gateScene(index,t,clock,award)))),
      if(page=='room')Positioned(left:0,bottom:0,child:bip(busy?3:note.startsWith('Почти')?2:note.isNotEmpty||showCode?1:0,72))
    ])));
  List<Widget> room()=>[
