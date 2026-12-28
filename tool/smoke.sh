@@ -6,7 +6,6 @@ adb root
 adb wait-for-device
 adb shell settings put global airplane_mode_on 1
 adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true || true
-adb emu gsm data off
 for i in {1..8}; do
   adb shell svc wifi disable || true
   adb shell svc data disable || true
@@ -21,11 +20,12 @@ for i in {1..8}; do
   grep -i 'Active default network' /tmp/net.txt || head -25 /tmp/net.txt
 done
 grep -F 'Active default network: none' /tmp/net.txt
-adb unroot
 adb wait-for-device
 grep -F "Active default network: none" <(adb shell dumpsys connectivity)
 adb shell wm size 720x1280
 adb shell wm density 320
+adb logcat -v brief -s flutter AndroidRuntime ActivityManager DEBUG > /tmp/doors-log.txt &
+trap 'tail -65 /tmp/doors-log.txt' EXIT
 adb install doors99.apk
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
