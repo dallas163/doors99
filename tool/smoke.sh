@@ -2,13 +2,16 @@
 set -exuo pipefail
 app=org.bip.doors99.islands
 adb shell settings put global airplane_mode_on 1
-adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true || adb emu gsm data off
-adb shell svc wifi disable || echo "Проверка состояния сети ниже"
-adb shell svc data disable || adb emu gsm data off
-sleep 4
-adb shell dumpsys connectivity > /tmp/net.txt
-grep -i 'Active default network' /tmp/net.txt || head -25 /tmp/net.txt
-if grep -Eiq 'Active default network: [0-9]+' /tmp/net.txt; then exit 1; fi
+adb emu gsm data off
+for i in {1..8}; do
+  adb shell svc wifi disable || true
+  adb shell svc data disable || true
+  sleep 3
+  adb shell dumpsys connectivity > /tmp/net.txt
+  if grep -Fq 'Active default network: none' /tmp/net.txt; then break; fi
+  grep -i 'Active default network' /tmp/net.txt || head -25 /tmp/net.txt
+done
+grep -F 'Active default network: none' /tmp/net.txt
 adb install doors99.apk
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
