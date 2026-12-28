@@ -45,6 +45,8 @@ class Home extends StatefulWidget{
  State<Home> createState()=>_Home();
 }
 class _Home extends State<Home>{
+ final stickers='🦕 🦖 🦎 🥚 🌋 🐊 🐉 🐲 🚀 🌙 🌍 ⭐ ☄️ 🛸 🛰️ 🌞 🤖 ⚙️ 🔧 🔋 💡 📡 🧲 🔩 🐶 🐱 🐯 🐸 🐰 🐵 🐻 🐼 🐨'.split(' ');
+ List<String> order=[];
  String page='start',entry='',note='';
  int index=0,errors=0,hints=0,award=0;
  bool busy=false,showCode=false;
@@ -63,6 +65,7 @@ class _Home extends State<Home>{
  void play(int i){
    index=i;
    go('room');
+   order=List<String>.from(q['options']??[]);
    if(q['type']=='memory') reveal();
  }
  void reveal(){
@@ -78,6 +81,7 @@ class _Home extends State<Home>{
    }
    timer?.cancel();
    setState((){busy=true;award=solved?1:score(errors,hints);note='Молодец!';});
+   final before=total~/9;
    try{
      if(!await store.setInt('room$index',max(award,stars(index)))){throw StateError('save');}
    }catch(_){
@@ -86,7 +90,7 @@ class _Home extends State<Home>{
    }
    await Future<void>.delayed(const Duration(milliseconds:1550));
    if(!mounted)return;
-   advance();
+   if(total~/9>before){go('sticker');}else{advance();}
  }
  void advance(){
    if(index%11==10){go('win');}else{play(index+1);}
@@ -108,6 +112,23 @@ class _Home extends State<Home>{
    if(showCode)return label(q['answer'],38);
    if(q['input']=='keypad')return pad(check);
    final opts=List<String>.from(q['options']);
+   if(q['input']=='drag'){
+     return Column(children:[
+       label('Тяни за стрелки',18),
+       for(int i=0;i<order.length;i++)
+         DragTarget<String>(onAcceptWithDetails:(d)=>setState((){
+           order.remove(d.data);order.insert(i,d.data);
+         }),builder:(context,over,rejected){
+            final v=order[i];
+            Widget tile(Color c)=>Container(width:200,height:58,alignment:Alignment.center,
+              margin:const EdgeInsets.all(2),decoration:BoxDecoration(color:c,borderRadius:BorderRadius.circular(15)),child:label('↕   $v',28));
+            return Draggable<String>(data:v,maxSimultaneousDrags:1,axis:Axis.vertical,
+              feedback:Material(color:Colors.transparent,child:tile(gold)),
+              child:tile(over.isEmpty?mint:gold));
+         }),
+       btn('Проверить',()=>check(order.join(' ')))
+     ]);
+   }
    return group([for(final o in opts)SizedBox(width:opts.length==3?74:125,child:btn(o,()=>check(o),gold,28))]);
  }
  Widget door()=>label(busy?'🔓':'🚪',90);
@@ -131,7 +152,23 @@ class _Home extends State<Home>{
      case 'solution':return [label('🤖 Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
        btn('Понятно! +1 ⭐',(){page='room';check('',solved:true);})];
      case 'win':return [label('🏆',84),label('Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
-     case 'map':return [label('Карта • $total ⭐',28,Colors.white),group([for(int i=0;i<widget.levels.length;i++)btn('${i+1}',i==0||stars(i-1)>0?()=>play(i):null)])];
+     case 'sticker':return [label('Новая наклейка!',29,Colors.white),label(stickers[total~/9-1],96),btn('Дальше',advance)];
+     case 'album':return [btn('‹ Карта',()=>go('map')),label('Альбом • ${total~/9} из 33',26,Colors.white),
+       for(int j=0;j<4;j++)...[
+         label(['Динозавры','Космос','Роботы','Животные'][j],24,Colors.white),
+         group([for(int k=j*8;k<(j==3?33:j*8+8);k++)label(k<total~/9?stickers[k]:'🔒',35)])
+       ]];
+     case 'map':
+       final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
+       return [label('Карта • $total ⭐',28,Colors.white),
+         group([btn('Альбом',()=>go('album'),mint),btn('⚙',()=>go('gate'),Colors.white)]),
+         btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next))),
+         for(int j=0;j<9;j++)...[
+           label('${icons[j]}  ${worlds[j]}',25,Colors.white),
+           group([for(int i=j*11;i<j*11+11;i++)
+             SizedBox(width:72,child:btn(stars(i)>0?'${i+1}\n${"★"*stars(i)}':i==0||stars(i-1)>0?'🚪 ${i+1}':'🔒 ${i+1}',
+               i==0||stars(i-1)>0?()=>play(i):null,stars(i)>0?mint:gold,17))])
+         ]];
      default:return [label('🤖',86),label('99 дверей',44,Colors.white),label('Я Бип! Найдём все ключи?',22,Colors.white),btn('Играть',()=>go('map'))];
    }
  }

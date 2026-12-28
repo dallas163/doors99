@@ -10,7 +10,7 @@ void main(){
    final p=await SharedPreferences.getInstance();
    final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
    await t.pumpWidget(Game(levels,p));
-   for(final name in ['Играть','1']){
+   for(final name in ['Играть','Продолжить • 1']){
      await t.tap(find.text(name));await t.pumpAndSettle();
    }
    return p;
