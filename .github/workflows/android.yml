@@ -28,27 +28,6 @@ jobs:
       - run: flutter test
       - run: python3 -m unittest discover tool
       - run: python3 tool/levels.py --check
-  pilot:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 40693337322fb985ea25dd930e9e585c91bdf839
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: '3.38.7'
-          cache: true
-      - run: bash tool/android.sh
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
       - run: flutter build apk --release
       - run: |
           cp build/app/outputs/flutter-apk/app-release.apk doors99.apk
@@ -58,6 +37,20 @@ jobs:
           "$aapt" dump badging doors99.apk > details.txt
           grep "sdkVersion:'24'" details.txt
           grep "targetSdkVersion:'35'" details.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android 8 offline restart
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          arch: x86_64
+          target: google_apis
+          profile: pixel
+          disable-animations: true
+          script: bash tool/smoke.sh
       - if: startsWith(github.ref, 'refs/tags/v') || hashFiles('release.txt') != ''
         env:
           GH_TOKEN: ${{ github.token }}

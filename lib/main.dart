@@ -81,6 +81,9 @@ class _Home extends State<Home>{
    }
    timer?.cancel();
    setState((){busy=true;award=solved?1:score(errors,hints);note='Молодец!';});
+   effect("click");
+   Future<void>.delayed(const Duration(milliseconds:180),()=>effect("door"));
+   Future<void>.delayed(const Duration(milliseconds:720),()=>effect("success"));
    final before=total~/9;
    try{
      if(!await store.setInt('room$index',max(award,stars(index)))){throw StateError('save');}
@@ -100,6 +103,7 @@ class _Home extends State<Home>{
    for(final row in ['123','456','⌫0✓']) Padding(padding:const EdgeInsets.only(top:5),child:group([
      for(final k in row.split('')) SizedBox(width:76,child:btn(k,(){
        if(busy||showCode)return;
+       effect('click');
        if(k=='✓'){if(entry.isNotEmpty)submit(entry);return;}
        setState((){
          if(k=='⌫'){if(entry.isNotEmpty)entry=entry.substring(0,entry.length-1);}
@@ -131,15 +135,39 @@ class _Home extends State<Home>{
    }
    return group([for(final o in opts)SizedBox(width:opts.length==3?74:125,child:btn(o,()=>check(o),gold,28))]);
  }
- Widget door()=>label(busy?'🔓':'🚪',90);
+ bool get sound=>store.getBool('sound')??true;
+ Future<void> effect(String name)async{
+   if(sound){
+     try{await const MethodChannel('bip').invokeMethod<void>(name);}
+     on MissingPluginException{return;}
+     on PlatformException{return;}
+   }
+ }
+ Widget door()=>TweenAnimationBuilder<double>(
+   key:ValueKey(index),duration:const Duration(milliseconds:1350),
+   tween:Tween(begin:0.0,end:busy?1.0:0.0),
+   builder:(context,t,child)=>SizedBox(height:144,width:330,child:Stack(alignment:Alignment.center,children:[
+     Positioned(bottom:0,left:0,right:0,child:Container(height:24,decoration:BoxDecoration(color:const Color(0xffbf7446),borderRadius:BorderRadius.circular(13)))),
+     Positioned(left:18,bottom:13,child:label(icons[world],45)),
+     Positioned(right:18,bottom:13,child:label(icons[world],45)),
+     Container(width:106,height:136,alignment:Alignment.center,decoration:BoxDecoration(color:mint,borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:6)),
+       child:label('★'*award,24)),
+     Transform(alignment:Alignment.centerLeft,transform:Matrix4.identity()..setEntry(3,2,.002)..rotateY(-1.54*Curves.easeInOut.transform(t)),
+       child:Container(width:94,height:124,decoration:BoxDecoration(color:const Color(0xffef6749),borderRadius:BorderRadius.circular(18),border:Border.all(color:gold,width:4)),
+         child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[label('${index+1}',34,Colors.white),label('🔒',27)]))),
+     if(busy)for(int i=0;i<26;i++)Positioned(left:(i*53%300)*1.0,top:((t+i/26)%1)*130,
+       child:Transform.rotate(angle:i+t*7,child:Container(width:7,height:12,color:[gold,mint,Colors.pinkAccent,Colors.white][i%4])))
+   ])));
  List<Widget> room()=>[
    group([btn('‹ Карта',()=>go('map'),Colors.white,18),label('Дверь ${index+1}',26,Colors.white)]),
    door(),
-   Card(color:Colors.white,child:Padding(padding:const EdgeInsets.all(14),child:Column(children:[
+   TweenAnimationBuilder<double>(key:ValueKey(errors),duration:const Duration(milliseconds:350),
+     tween:Tween(begin:0.0,end:1.0),builder:(context,t,child)=>Transform.translate(offset:Offset(errors==0?0:sin(t*pi*6)*8*(1-t),0),child:child),
+     child:Card(color:Colors.white,child:Padding(padding:const EdgeInsets.all(14),child:Column(children:[
      label(q['prompt'],29),
      const SizedBox(height:12),answers(),
      if(q['type']=='memory'&&!showCode)btn('Ещё раз',reveal,mint),
-   ]))),
+   ])))),
    label('🤖 ${note.isEmpty?"Бип рядом!":note}',19,Colors.white),
    group([
      btn('Подсказка ${3-hints}',hints>=3?null:()=>setState(()=>note=q['hints'][hints++]),mint,18),
@@ -148,10 +176,25 @@ class _Home extends State<Home>{
  ];
  List<Widget> screen(){
    switch(page){
+     case 'gate':return [label('Для родителей',29,Colors.white),label('7 × 8 = ?',34,Colors.white),
+       Card(child:pad((v){if(v=='56'){go('settings');}else{setState((){entry='';note='Попробуйте ещё';});}})),
+       label(note,20,Colors.white),btn('Карта',()=>go('map'))];
+     case 'settings':return [label('Настройки',30,Colors.white),
+       btn(sound?'Звук включён':'Звук выключен',(){setState((){store.setBool('sound',!sound);});},mint),
+       btn('Сбросить прогресс',()=>go('reset')),btn('Карта',()=>go('map'))];
+     case 'reset':return [label('Стереть все звёзды и наклейки?',28,Colors.white),
+       btn('Отмена',()=>go('settings'),mint),btn('Да, стереть',()async{
+         if(busy)return;
+         setState(()=>busy=true);
+         final keep=sound;
+         await store.clear();
+         await store.setBool('sound',keep);
+         if(mounted)go('map');
+       })];
      case 'room':return room();
      case 'solution':return [label('🤖 Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
        btn('Понятно! +1 ⭐',(){page='room';check('',solved:true);})];
-     case 'win':return [label('🏆',84),label('Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
+     case 'win':return [label('🏆',84),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
      case 'sticker':return [label('Новая наклейка!',29,Colors.white),label(stickers[total~/9-1],96),btn('Дальше',advance)];
      case 'album':return [btn('‹ Карта',()=>go('map')),label('Альбом • ${total~/9} из 33',26,Colors.white),
        for(int j=0;j<4;j++)...[
@@ -175,7 +218,7 @@ class _Home extends State<Home>{
  @override
  Widget build(BuildContext context)=>PopScope(canPop:page=='start',
    onPopInvokedWithResult:(didPop,result){if(!didPop&&!busy)go(page=='map'?'start':'map');},
-   child:Scaffold(body:Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xff5642bb),ink])),
+   child:Scaffold(body:Container(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[page=='room'?Color([0xff5642bb,0xffa33759,0xff654328,0xff125a98,0xff674297,0xff116a48,0xff00647b,0xff34217a,0xff435574][world]):const Color(0xff5642bb),ink])),
      child:SafeArea(child:IgnorePointer(ignoring:busy,child:LayoutBuilder(builder:(context,bounds)=>
        SingleChildScrollView(key:ValueKey('$page$index'),child:ConstrainedBox(constraints:BoxConstraints(minHeight:bounds.maxHeight),
          child:Center(child:Container(width:420,padding:const EdgeInsets.all(12),child:Column(mainAxisSize:MainAxisSize.min,children:[

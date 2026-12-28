@@ -1,5 +1,5 @@
 name: doors99
-version: 0.1.0+1
+version: 1.0.0+100
 environment:
   sdk: '>=3.6.0 <4.0.0'
 dependencies:
