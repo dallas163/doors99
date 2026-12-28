@@ -11,8 +11,14 @@ void main(){
    final p=await SharedPreferences.getInstance();
    final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
    await t.pumpWidget(Game(levels,p));
+   expect(find.textContaining('от папы'),findsOneWidget);
+   await t.pump(const Duration(milliseconds:4900));
+   expect(find.text('Играть'),findsNothing);
+   await t.pump(const Duration(milliseconds:100));
+   await t.pump();
+   await t.pump(const Duration(milliseconds:400));
    for(final name in ['Играть','Продолжить • 1']){
-     await t.tap(find.text(name));await t.pump();await t.pump(const Duration(milliseconds:600));
+     await t.ensureVisible(find.text(name));await t.tap(find.text(name));await t.pump();await t.pump(const Duration(milliseconds:600));
    }
    return p;
  }
@@ -75,7 +81,23 @@ void main(){
      final String a=level['answer'];
      expect(find.text('Дверь $n'),findsOneWidget);
      if(level['type']=='memory')await t.pump(const Duration(seconds:6));
-     if(level['input']=='keypad'){
+     Future<void> tapKey(String key)async{
+       final item=find.byKey(ValueKey(key));
+       await t.ensureVisible(item);
+       await t.tap(item);
+       await t.pump();
+     }
+     if(level['input']=='maze'){
+       int pos=0;
+       for(final ch in a.split('')){
+         pos+=const {'↑':-3,'→':1,'↓':3,'←':-1}[ch]!;
+         await tapKey('tile$pos');
+       }
+     }else if(level['input']=='lamps'){
+       for(final ch in a.split('')){await tapKey('lamp${int.parse(ch)-1}');}
+     }else if(level['input']=='odd'){
+       await tapKey('tile$a');
+     }else if(level['input']=='keypad'){
        for(final ch in a.split('')){await press(ch);}
        await press('✓');
      }else if(level['input']=='drag'){

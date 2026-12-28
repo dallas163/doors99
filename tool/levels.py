@@ -1,3 +1,4 @@
+from boards import boards, routes, switches
 from logic import remix
 import random,json,re,sys
 from pathlib import Path
@@ -95,7 +96,7 @@ def generate(worlds=9, seed=99163):
                 add('two',f'Было {a} наборов по 6 деталей. Бип взял 4 детали. Сколько осталось?',a*6-4,'Сначала найди, сколько было.',f'{a} × 6 = {a*6}. Вычти 4, останется {a*6-4}.')
             add('bracket','(18 − 9) × 8 = ?',72,'Начни с разности.','18 − 9 = 9. Затем 9 × 8 = 72.')
             add('rebus','⭐ + ⭐ + 5 = 23\n⭐ = ?',9,'Вычти пять, потом раздели поровну.','23 − 5 = 18. Затем 18 : 2 = 9.',mode='keypad')
-    return remix(levels,seed)
+    return boards(remix(levels,seed),seed)
 def validate(rows):
     expected=generate()
     assert len(rows)==len(expected)==99
@@ -106,6 +107,12 @@ def validate(rows):
             assert s.strip() and not re.search('[a-zA-Z]',s),i
         o=q['options']
         a=q['answer']
+        if q["type"]=="maze":
+            assert routes(q["board"])==[a]; continue
+        if q["type"]=="lamps":
+            sols=switches(q["board"]); assert [v for v in sols if len(v)<=len(a)]==[a]; continue
+        if q["type"]=="odd":
+            assert [str(i) for i,v in enumerate(q["board"]) if q["board"].count(v)==1]==[a]; continue
         if o:
             assert len(set(o))==len(o)
             if q['input']=='drag':

@@ -81,6 +81,6 @@ jobs:
           fi
           flags=()
           if [[ "$tag" == v0.* ]]; then flags+=(--prerelease); fi
-          gh release create "$tag" doors99.apk --verify-tag --title "99 дверей $tag" --notes "Скачайте doors99.apk для Android." "${flags[@]}"
+          gh release create "$tag" doors99.apk --verify-tag --title "99 комнат Артёма $tag" --notes "99 комнат Артёма. Новые головоломки, анимация и виброотклик. Скачайте doors99.apk для Android." "${flags[@]}"
           curl -fLsS "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/doors99.apk" --retry 5 --retry-all-errors -o public.apk
           cmp doors99.apk public.apk

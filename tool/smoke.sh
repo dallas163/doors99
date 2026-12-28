@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -exuo pipefail
-app=org.bip.doors99.islands
+app=org.bip.doors99.artem
 adb shell settings put global airplane_mode_on 1
 adb emu gsm data off
 for i in {1..8}; do
@@ -44,12 +44,14 @@ PY
   exit 1
 }
 launch
+sleep 5
 tap Играть
 tap 'Продолжить • 1'
 tap 8
 sleep 3
 adb shell am force-stop "$app"
 launch
+sleep 5
 tap Играть
 tap 'Продолжить • 2'
 tap 'Дверь 2'

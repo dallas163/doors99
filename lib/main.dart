@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 part 'scene.dart';
+part 'adventure.dart';
 
 typedef Level = Map<String,dynamic>;
 const worlds=['Прихожая','Кухня','Библиотека','Лаборатория','Замок','Джунгли','Подводный мир','Космос','Башня роботов'];
@@ -63,7 +64,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
  }
  final stickers='🦕 🦖 🦎 🥚 🌋 🐊 🐉 🐲 🚀 🌙 🌍 ⭐ ☄️ 🛸 🛰️ 🌞 🤖 ⚙️ 🔧 🔋 💡 📡 🧲 🔩 🐶 🐱 🐯 🐸 🐰 🐵 🐻 🐼 🐨'.split(' ');
  List<String> order=[];
- String page='start',entry='',note='';
+ String page='intro',entry='',note='';
  int index=0,errors=0,hints=0,award=0;
  bool busy=false,showCode=false;
  Timer? timer;
@@ -85,6 +86,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
  void play(int i){
    index=i;
    go('room');
+   trail=[0];lights=q['type']=='lamps'?q['board']:'';pulse();
    effect('click');
    order=List<String>.from(q['options']??[]);
    if(q['type']=='memory') reveal();
@@ -97,13 +99,13 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
  Future<void> check(String value,{bool solved=false})async{
    if(busy||page!='room'||showCode)return;
    if(value!=q['answer']&&!solved){
-     effect('retry');
+     pulse(1);effect('retry');
      setState((){errors++;entry='';note='Почти! Попробуй ещё. '+q['hints'][1];});
      return;
    }
    timer?.cancel();
    setState((){busy=true;award=solved?1:score(errors,hints);note=['Отлично!','Вот это смекалка!','Точно! Дай пять!'][index%3];});
-   effect("click");
+   pulse(2);effect("click");
    Future<void>.delayed(const Duration(milliseconds:180),()=>effect("door"));
    Future<void>.delayed(const Duration(milliseconds:720),()=>effect("success"));
    final before=total~/9;
@@ -125,7 +127,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    for(final row in ['123','456','789','⌫0✓']) Padding(padding:const EdgeInsets.only(top:5),child:group([
      for(final k in row.split('')) SizedBox(width:76,child:btn(k,(){
        if(busy||showCode)return;
-       effect('click');
+       pulse();effect('click');
        if(k=='✓'){if(entry.isNotEmpty)submit(entry);return;}
        setState((){
          if(k=='⌫'){if(entry.isNotEmpty)entry=entry.substring(0,entry.length-1);}
@@ -134,7 +136,71 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
      },k=='✓'?mint:gold,26))
    ]))
  ]);
+ bool get vibration=>store.getBool('vibration')??true;
+ void pulse([int amount=0]){
+   if(!vibration)return;
+   if(amount==2){HapticFeedback.mediumImpact();}
+   else if(amount==1){HapticFeedback.lightImpact();}
+   else{HapticFeedback.selectionClick();}
+ }
+ List<int> trail=[0];
+ String lights='';
+ Widget board(){
+   final mode=q['type'],data=q['board'];
+   if(mode=='lamps'){
+     return Column(children:[
+       label('Меняются выбранная лампа и её соседи',17),
+       const SizedBox(height:10),
+       group([for(int i=0;i<5;i++)SizedBox(width:58,child:FilledButton(
+         key:ValueKey('lamp$i'),
+         style:FilledButton.styleFrom(backgroundColor:lights[i]=='1'?gold:ink,minimumSize:const Size(58,72),padding:EdgeInsets.zero),
+         onPressed:(){
+           if(busy||entry.length>=q['answer'].length)return;
+           pulse();effect('click');
+           setState((){
+             entry+='${i+1}';
+             lights=List.generate(5,(k)=>(k-i).abs()>1?lights[k]:lights[k]=='1'?'0':'1').join();
+           });
+           if(entry.length==q['answer'].length){
+             if(lights=='11111'){check(q['answer']);}else{check('');setState(()=>lights=data);}
+           }
+         },child:Column(mainAxisSize:MainAxisSize.min,children:[
+           Icon(lights[i]=='1'?Icons.lightbulb:Icons.lightbulb_outline,color:lights[i]=='1'?ink:Colors.white,size:28),
+           label('${i+1}',17,lights[i]=='1'?ink:Colors.white)
+         ]))) ]),
+       const SizedBox(height:8),btn('Сначала',(){if(!busy)setState((){lights=data;entry='';});},mint,16)
+     ]);
+   }
+   final maze=mode=='maze';
+   Widget tile(int i){
+     final pos=trail.last;
+     final allowed=!maze||data.contains(i);
+     final here=maze&&pos==i;
+     return SizedBox(width:68,height:61,child:FilledButton(
+       key:ValueKey('tile$i'),style:FilledButton.styleFrom(padding:EdgeInsets.zero,
+       disabledBackgroundColor:ink.withAlpha(225),backgroundColor:here?gold:maze&&trail.contains(i)?mint:const Color(0xffd5ecff),
+       shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
+       onPressed:!allowed?null:(){
+         if(busy)return;
+         if(!maze){check('$i');return;}
+         if(trail.last!=pos||here)return;
+         if((pos%3-i%3).abs()+(pos~/3-i~/3).abs()!=1||trail.contains(i)){
+           check('');return;
+         }
+         pulse();effect('click');
+         setState((){trail.add(i);note='';});
+         if(i==8)check(q['answer']);
+       },child:AnimatedSwitcher(duration:const Duration(milliseconds:180),
+       child:Text(!maze?data[i]:here?'🤖':i==8?'🔑':trail.contains(i)?'★':'·',key:ValueKey('$here-${trail.contains(i)}'),style:const TextStyle(fontSize:31,color:ink)))));
+   }
+   return Column(children:[
+     if(maze)label('Нажимай соседние плитки. Назад — стрелкой.',16),
+     for(int r=0;r<3;r++)Padding(padding:const EdgeInsets.only(top:6),child:group([for(int j=0;j<3;j++)tile(3*r+j)])),
+     if(maze)Padding(padding:const EdgeInsets.only(top:5),child:btn('↶ Назад',trail.length>1?(){if(!busy&&trail.length>1)setState(()=>trail.removeLast());}:null,mint,16))
+   ]);
+ }
  Widget answers(){
+   if(q.containsKey('board'))return board();
    if(showCode)return label(q['answer'],38);
    if(q['input']=='keypad')return pad(check);
    final opts=List<String>.from(q['options']);
@@ -188,35 +254,38 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    ])))),
    label(note.isEmpty?'Бип рядом!':note,19,Colors.white),
    group([
-     btn('Подсказка ${3-hints}',hints>=3?null:(){if(hints<3){effect('hint');setState(()=>note=q['hints'][hints++]);}},mint,18),
+     btn('Подсказка ${3-hints}',hints>=3?null:(){if(hints<3){pulse();effect('hint');setState(()=>note=q['hints'][hints++]);}},mint,18),
      if(errors>=3)btn('Показать решение',()=>setState(()=>page='solution'),Colors.white,18)
    ])
  ];
  List<Widget> screen(){
    switch(page){
+     case 'intro':return [splash()];
      case 'gate':return [label('Для родителей',29,Colors.white),label('7 × 8 = ?',34,Colors.white),
        Card(child:pad((v){if(v=='56'){go('settings');}else{setState((){entry='';note='Попробуйте ещё';});}})),
        label(note,20,Colors.white),btn('Карта',()=>go('map'))];
      case 'settings':return [label('Настройки',30,Colors.white),
        btn(sound?'Звук включён':'Звук выключен',(){setState((){store.setBool('sound',!sound);});},mint),
        btn(music?'Музыка включена':'Музыка выключена',(){setState((){store.setBool('music',!music);});soundtrack();},Colors.white),
+       btn(vibration?'Вибрация включена':'Вибрация выключена',(){setState((){store.setBool('vibration',!vibration);});pulse(2);},mint),
        btn('Сбросить прогресс',()=>go('reset')),btn('Карта',()=>go('map'))];
      case 'reset':return [label('Стереть все звёзды и наклейки?',28,Colors.white),
        btn('Отмена',()=>go('settings'),mint),btn('Да, стереть',()async{
          if(busy)return;
          setState(()=>busy=true);
-         final keep=sound,keepMusic=music;
+         final keep=sound,keepMusic=music,keepPulse=vibration;
          await store.clear();
          await store.setBool('sound',keep);
          await store.setBool('music',keepMusic);
+         await store.setBool('vibration',keepPulse);
          index=0;
          if(mounted)go('map');
        })];
      case 'room':return room();
      case 'solution':return [bip(1,112),label('Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
        btn('Понятно! +1 ⭐',(){page='room';check('',solved:true);})];
-     case 'win':return [bip(3,126),label('🏆',84),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
-     case 'sticker':return [label('Новая наклейка!',29,Colors.white),label(stickers[total~/9-1],96),btn('Дальше',advance)];
+     case 'win':return [bip(3,126),halo(label('🏆',84),180),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
+     case 'sticker':return [label('Новая наклейка!',29,Colors.white),halo(label(stickers[total~/9-1],96),200),btn('Дальше',advance)];
      case 'album':return [btn('‹ Карта',()=>go('map')),label('Альбом • ${total~/9} из 33',26,Colors.white),
        for(int j=0;j<4;j++)...[
          label(['Динозавры','Космос','Роботы','Животные'][j],24,Colors.white),
@@ -226,7 +295,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
        final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
        final available=(next<0?99:next)-region*11;
        return [
-         group([btn('Альбом',()=>go('album'),mint,17),label('$total ⭐',23,Colors.white),btn('⚙',()=>go('gate'),Colors.white)]),
+         group([btn('⌂',()=>go('start'),Colors.white),btn('Альбом',()=>go('album'),mint,17),label('$total ⭐',23,Colors.white),btn('⚙',()=>go('gate'),Colors.white)]),
          group([btn('‹',region>0?()=>setState(()=>region--):null),SizedBox(width:170,child:label(worlds[region],20,Colors.white)),btn('›',region<8?()=>setState(()=>region++):null)]),
          btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next))),
          label('Мир ${region+1} из 9',16,mint),
@@ -241,16 +310,22 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
            ]));
          }),
        ];
-     default:return [door(),label('99 дверей',44,Colors.white),bip(0,104),label('Я Бип! Найдём все ключи?',22,Colors.white),btn('Играть',()=>go('map'))];
+     default:return lobby();
    }
  }
  @override
  Widget build(BuildContext context)=>PopScope(canPop:page=='start',
-   onPopInvokedWithResult:(didPop,result){if(!didPop&&!busy)go(page=='map'?'start':'map');},
-   child:Scaffold(body:Container(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[page=='room'?Color([0xff5642bb,0xffa33759,0xff654328,0xff125a98,0xff674297,0xff116a48,0xff00647b,0xff34217a,0xff435574][world]):const Color(0xff5642bb),ink])),
-     child:SafeArea(child:IgnorePointer(ignoring:busy,child:LayoutBuilder(builder:(context,bounds)=>
+   onPopInvokedWithResult:(didPop,result){if(!didPop&&!busy&&page!='intro')go(page=='map'?'start':'map');},
+   child:Scaffold(body:Stack(children:[
+     Positioned.fill(child:ExcludeSemantics(child:RepaintBoundary(child:AnimatedBuilder(animation:clock,builder:(context,child)=>
+       CustomPaint(painter:Atmosphere(clock.value,page=='room'?world:page=='map'?region:7)))))),
+     SafeArea(child:IgnorePointer(ignoring:busy,child:LayoutBuilder(builder:(context,bounds)=>
        SingleChildScrollView(key:ValueKey('$page$index'),child:ConstrainedBox(constraints:BoxConstraints(minHeight:bounds.maxHeight),
-         child:Center(child:Container(width:420,padding:const EdgeInsets.all(12),child:Column(mainAxisSize:MainAxisSize.min,children:[
-           for(final item in screen())Padding(padding:const EdgeInsets.symmetric(vertical:5),child:item)
-         ])))))))))));
+         child:Center(child:TweenAnimationBuilder<double>(
+           duration:const Duration(milliseconds:330),curve:Curves.easeOutCubic,tween:Tween(begin:0.0,end:1.0),
+           builder:(context,v,body)=>Transform.translate(offset:Offset(0,18*(1-v)),child:body),
+           child:Container(width:420,padding:const EdgeInsets.all(12),child:Column(mainAxisSize:MainAxisSize.min,children:[
+             for(final item in screen())Padding(padding:const EdgeInsets.symmetric(vertical:5),child:item)
+           ]))))))))),
+   ])));
 }
