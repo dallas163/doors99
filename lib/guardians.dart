@@ -30,7 +30,7 @@ extension Guardians on _Home {
      ]))
    ]))
  ];
- Widget gemButton()=>Semantics(button:true,label:'Руны хранителя',child:GestureDetector(
+ Widget gemButton()=>Semantics(button:true,label:tr('Руны хранителя'),child:GestureDetector(
    key:const ValueKey('gem'),behavior:HitTestBehavior.opaque,onTap:openRunes,
    child:Container(width:67,height:66,decoration:enamel(radius:20),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
      hover(clock,index,Icon(found?Icons.verified:Icons.diamond_rounded,color:found?mint:gold,size:34)),

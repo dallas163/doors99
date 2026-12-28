@@ -1,0 +1,2554 @@
+[
+  {
+    "id": 1,
+    "world": 1,
+    "type": "sum",
+    "prompt": "2 + 6 = ?",
+    "answer": "8",
+    "input": "choice",
+    "options": [
+      "8",
+      "4",
+      "11",
+      "7"
+    ],
+    "hints": [
+      "Picture a staircase.",
+      "Start at the larger number.",
+      "Count steps up, not the starting stair."
+    ],
+    "explain": "Start at 6. Count 7, then 8."
+  },
+  {
+    "type": "pairs",
+    "input": "quest",
+    "prompt": "Star twins",
+    "rule": "Flip two cards at a time. Find every pair.",
+    "board": [
+      "🚀",
+      "🌎",
+      "🌎",
+      "🐳",
+      "🐳",
+      "🚀"
+    ],
+    "answer": "111111",
+    "options": null,
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      5
+    ],
+    "hints": [
+      "Name the row and spot of each card.",
+      "Look at new cards in order.",
+      "When a picture looks familiar, try its old spot."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 2 → 3 → 4 → 5 → 1 → 6",
+    "world": 1,
+    "id": 2
+  },
+  {
+    "id": 3,
+    "world": 1,
+    "type": "race",
+    "prompt": "Who is first? Arrows point from front to back.\nLion → Bull\nBull → Fox\nBull → Owl",
+    "answer": "Lion",
+    "input": "tap",
+    "options": [
+      "Bull",
+      "Lion",
+      "Fox",
+      "Owl"
+    ],
+    "hints": [
+      "Imagine a line at the swings.",
+      "Follow the arrow heads.",
+      "No arrow points to the first animal. None leaves the last."
+    ],
+    "explain": "Lion is ahead of Bull, who is ahead of both others. Lion is first."
+  },
+  {
+    "type": "word",
+    "input": "quest",
+    "prompt": "Build a word",
+    "rule": "It flies through space with a tail.",
+    "board": [
+      "O",
+      "M",
+      "E",
+      "T",
+      "C"
+    ],
+    "answer": "COMET",
+    "options": null,
+    "steps": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "hints": [
+      "Say the name of the object out loud.",
+      "Find the first sound.",
+      "The first letter is C. Say the word slowly."
+    ],
+    "explain": "Spell it like this. C · O · M · E · T",
+    "world": 1,
+    "id": 4
+  },
+  {
+    "id": 5,
+    "world": 1,
+    "type": "maze",
+    "prompt": "Guide Bip to the key",
+    "answer": "↓→↓→",
+    "input": "maze",
+    "options": null,
+    "hints": [
+      "Work back from the key.",
+      "Rule out dead ends.",
+      "Trace the path backwards, then walk it forwards."
+    ],
+    "explain": "Start at the top left. Go ↓ → ↓ →",
+    "board": [
+      0,
+      3,
+      4,
+      7,
+      8
+    ]
+  },
+  {
+    "type": "balance",
+    "input": "quest",
+    "prompt": "Balance the scales",
+    "rule": "Pick weights for 9 kg. Tap again to remove.",
+    "board": [
+      4,
+      8,
+      1,
+      2
+    ],
+    "answer": "9",
+    "options": null,
+    "steps": [
+      1,
+      2
+    ],
+    "hints": [
+      "Ignore weights above the target.",
+      "Try the largest weight that fits.",
+      "Subtract the chosen weights and fill the gap."
+    ],
+    "explain": "8 + 1 = 9",
+    "world": 1,
+    "id": 6
+  },
+  {
+    "id": 7,
+    "world": 1,
+    "type": "lamps",
+    "prompt": "Light all lamps in 1 move",
+    "answer": "2",
+    "input": "lamps",
+    "options": null,
+    "hints": [
+      "Imagine flipping a light and its neighbours.",
+      "The outer buttons change two lights.",
+      "In two moves, lights touched twice return to their old state."
+    ],
+    "explain": "Count from the left. Tap 2",
+    "board": "00011"
+  },
+  {
+    "type": "slide",
+    "input": "quest",
+    "prompt": "Sliding tiles",
+    "rule": "Slide into the gap. Make 1 2 3 above 4 5 and a gap.",
+    "board": [
+      "0",
+      "2",
+      "3",
+      "1",
+      "4",
+      "5"
+    ],
+    "answer": "123450",
+    "options": null,
+    "steps": [
+      3,
+      4,
+      5
+    ],
+    "hints": [
+      "Watch the gap move.",
+      "Only a tile sharing an edge can slide.",
+      "Move the gap around a square of four tiles."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 4 → 5 → 6",
+    "world": 1,
+    "id": 8
+  },
+  {
+    "id": 9,
+    "world": 1,
+    "type": "compare",
+    "prompt": "Choose the sign\n2 □ 4",
+    "answer": "<",
+    "input": "tap",
+    "options": [
+      "<",
+      "=",
+      ">"
+    ],
+    "hints": [
+      "Picture two towers of blocks.",
+      "The sign has a mouth and a tip.",
+      "The mouth opens towards the taller tower."
+    ],
+    "explain": "Two blocks make a shorter tower. 2 < 4."
+  },
+  {
+    "type": "program",
+    "input": "quest",
+    "prompt": "Program Bip",
+    "rule": "Reach the flag in 4 steps. Avoid walls and repeated squares.",
+    "board": [
+      0,
+      1,
+      4,
+      5,
+      8
+    ],
+    "answer": "→↓→↓",
+    "options": null,
+    "steps": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "hints": [
+      "Trace back from the flag.",
+      "Split the route into straight runs.",
+      "Arrows always point the same way on the screen."
+    ],
+    "explain": "Start at the top left. Go → ↓ → ↓",
+    "world": 1,
+    "id": 10
+  },
+  {
+    "type": "mirrorart",
+    "input": "quest",
+    "prompt": "Magic mirror",
+    "rule": "Copy the picture below, flipping left and right.",
+    "board": "010011100",
+    "answer": "010110001",
+    "options": null,
+    "steps": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "hints": [
+      "Imagine a vertical mirror.",
+      "The middle column stays put.",
+      "Start each new row with the last square of the old one."
+    ],
+    "explain": "Rows from the top. □■□ / ■■□ / □□■",
+    "world": 1,
+    "id": 11
+  },
+  {
+    "id": 12,
+    "world": 2,
+    "type": "pattern",
+    "prompt": "Continue the pattern\n🔵🟩🔺🔵🟩🔺 ?",
+    "answer": "🔵",
+    "input": "tap",
+    "options": [
+      "🟩",
+      "⭐",
+      "🔵",
+      "🔺"
+    ],
+    "hints": [
+      "Find where the group starts again.",
+      "Compare the two groups of three.",
+      "After two groups a new one begins."
+    ],
+    "explain": "Each group starts with 🔵."
+  },
+  {
+    "type": "pixels",
+    "input": "quest",
+    "prompt": "Pixel code",
+    "rule": "Numbers count filled squares in each row and column.",
+    "board": [
+      2,
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "answer": "011000011",
+    "options": null,
+    "steps": [
+      1,
+      2,
+      7,
+      8
+    ],
+    "hints": [
+      "Find lines with only one possible fill.",
+      "Zero means empty. Three means full.",
+      "Subtract squares already marked from the number at the edge."
+    ],
+    "explain": "Rows from the top. □■■ / □□□ / □■■",
+    "world": 2,
+    "id": 13
+  },
+  {
+    "id": 14,
+    "world": 2,
+    "type": "mirror",
+    "prompt": "Read 785 backwards.",
+    "answer": "587",
+    "input": "tap",
+    "options": [
+      "587",
+      "785",
+      "578",
+      "758"
+    ],
+    "hints": [
+      "Read from the end.",
+      "Cover each digit as you go.",
+      "Reverse first and only then make any extra swap."
+    ],
+    "explain": "Read the digits from the end to get 587."
+  },
+  {
+    "type": "echo",
+    "input": "quest",
+    "prompt": "Crystal echo",
+    "rule": "Watch the flashes, then repeat their order.",
+    "board": [
+      2,
+      1,
+      2,
+      3
+    ],
+    "answer": "2123",
+    "options": null,
+    "steps": [
+      2,
+      1,
+      2,
+      3
+    ],
+    "hints": [
+      "Watch once. The round arrow plays it again.",
+      "Remember the flashes in pairs.",
+      "Count repeated flashes separately."
+    ],
+    "explain": "Repeat 3 → 2 → 3 → 4",
+    "world": 2,
+    "id": 15
+  },
+  {
+    "type": "swap",
+    "input": "quest",
+    "prompt": "Swap planets",
+    "rule": "Tap two pictures to swap. Match the pattern.",
+    "board": [
+      "🪐",
+      "🌞",
+      "🚀",
+      "⭐",
+      "🌍",
+      "🌙"
+    ],
+    "answer": "🌍🚀🌞⭐🪐🌙",
+    "options": null,
+    "steps": [
+      4,
+      0,
+      2,
+      1
+    ],
+    "hints": [
+      "Compare groups of three.",
+      "Find the first mismatch and locate the picture you need.",
+      "Swap those two and keep the finished part still."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 5 → 1 → 3 → 2",
+    "world": 2,
+    "id": 16
+  },
+  {
+    "id": 17,
+    "world": 2,
+    "type": "turn",
+    "prompt": "Bip faces →. Turn right twice, 90° each time. Which way now?",
+    "answer": "←",
+    "input": "tap",
+    "options": [
+      "→",
+      "←",
+      "↓",
+      "↑"
+    ],
+    "hints": [
+      "Point a pencil like Bip.",
+      "A turn is a quarter of a clock.",
+      "Two turns reverse you. Four bring you back."
+    ],
+    "explain": "→ then ↓ then ←."
+  },
+  {
+    "type": "dial",
+    "input": "quest",
+    "prompt": "Set the clock",
+    "rule": "Set 4:30. Change hours and minutes separately.",
+    "board": [
+      3,
+      20
+    ],
+    "answer": "4:30",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      1
+    ],
+    "hints": [
+      "The short hand shows hours.",
+      "The long hand moves one mark per tap.",
+      "Divide minutes by five to find its mark."
+    ],
+    "explain": "Tap +1 h 1 times, then +5 min 2 times for 4:30.",
+    "world": 2,
+    "id": 18
+  },
+  {
+    "id": 19,
+    "world": 2,
+    "type": "minus",
+    "prompt": "10 − 3 = ?",
+    "answer": "7",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Imagine ten counters.",
+      "Cover the ones you take away.",
+      "Add them back to check."
+    ],
+    "explain": "10 − 1 = 9. Take away 2 more to get 7."
+  },
+  {
+    "id": 20,
+    "world": 2,
+    "type": "grid",
+    "prompt": "Which shape is missing? No repeats in a row.\n■  ◆  ▲\n▲  ?  ◆\n◆  ▲  ■",
+    "answer": "■",
+    "input": "tap",
+    "options": [
+      "■",
+      "●",
+      "◆",
+      "▲"
+    ],
+    "hints": [
+      "Look only at the row with the question mark.",
+      "Cross out each shape in that row.",
+      "Check which shape is left."
+    ],
+    "explain": "Cross out the shapes already in the row. The missing one is ■"
+  },
+  {
+    "type": "line",
+    "input": "quest",
+    "prompt": "One stroke",
+    "rule": "Visit every light once. End at the flag. No diagonal moves.",
+    "board": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "answer": "634125",
+    "options": null,
+    "steps": [
+      3,
+      4,
+      1,
+      2,
+      5
+    ],
+    "hints": [
+      "Find the narrow passages.",
+      "Save a path to the flag.",
+      "Avoid cutting off any light. Tap back to undo."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 7 → 4 → 5 → 2 → 3 → 6",
+    "start": 6,
+    "end": 5,
+    "world": 2,
+    "id": 21
+  },
+  {
+    "type": "arrows",
+    "input": "quest",
+    "prompt": "Wind arrows",
+    "rule": "Top row points right except the last points down. Bottom left points up, the rest left.",
+    "board": [
+      0,
+      0,
+      3,
+      0,
+      3,
+      0
+    ],
+    "answer": "112033",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+    ],
+    "hints": [
+      "Imagine a path around the edge.",
+      "Go clockwise around the corners.",
+      "Check that the arrows make a loop."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 2 → 3 → 3 → 3 → 6 → 6 → 6",
+    "world": 2,
+    "id": 22
+  },
+  {
+    "id": 23,
+    "world": 3,
+    "type": "missing",
+    "prompt": "34 + □ = 54",
+    "answer": "20",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Think of the gap as a jump.",
+      "Jump first to the next ten.",
+      "Add the jumps and check by subtraction."
+    ],
+    "explain": "54 − 34 = 20."
+  },
+  {
+    "id": 24,
+    "world": 3,
+    "type": "parity",
+    "prompt": "Find the even number",
+    "answer": "48",
+    "input": "tap",
+    "options": [
+      "48",
+      "51",
+      "53",
+      "55"
+    ],
+    "hints": [
+      "Make pairs.",
+      "Only the last digit matters.",
+      "Take away twos. An odd number leaves one over."
+    ],
+    "explain": "48 ends in 8, which makes four pairs."
+  },
+  {
+    "type": "balance",
+    "input": "quest",
+    "prompt": "Balance the scales",
+    "rule": "Pick weights for 12 kg. Tap again to remove.",
+    "board": [
+      16,
+      4,
+      1,
+      8,
+      2
+    ],
+    "answer": "12",
+    "options": null,
+    "steps": [
+      1,
+      3
+    ],
+    "hints": [
+      "Ignore weights above the target.",
+      "Try the largest weight that fits.",
+      "Subtract the chosen weights and fill the gap."
+    ],
+    "explain": "4 + 8 = 12",
+    "world": 3,
+    "id": 25
+  },
+  {
+    "id": 26,
+    "world": 3,
+    "type": "odd",
+    "prompt": "Spot the different symbol",
+    "answer": "1",
+    "input": "odd",
+    "options": null,
+    "hints": [
+      "Look along one row at a time.",
+      "Compare neighbours.",
+      "Look at the tips or the centre of each shape."
+    ],
+    "explain": "Look in row 1, spot 2. It contains ◈.",
+    "board": [
+      "◆",
+      "◈",
+      "◆",
+      "◆",
+      "◆",
+      "◆",
+      "◆",
+      "◆",
+      "◆"
+    ]
+  },
+  {
+    "type": "word",
+    "input": "quest",
+    "prompt": "Build a word",
+    "rule": "It sails across the sea.",
+    "board": [
+      "H",
+      "I",
+      "P",
+      "S"
+    ],
+    "answer": "SHIP",
+    "options": null,
+    "steps": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "hints": [
+      "Say the name of the object out loud.",
+      "Find the first sound.",
+      "The first letter is S. Say the word slowly."
+    ],
+    "explain": "Spell it like this. S · H · I · P",
+    "world": 3,
+    "id": 27
+  },
+  {
+    "type": "cogs",
+    "input": "quest",
+    "prompt": "Clockwork",
+    "rule": "Point all arrows up. Each also turns the one to its right.",
+    "board": [
+      2,
+      3,
+      2
+    ],
+    "answer": "000",
+    "options": null,
+    "steps": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "hints": [
+      "Which arrow is independent?",
+      "Turning the right one leaves the left one alone.",
+      "Fix the arrows from left to right."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 1 → 2 → 2 → 2 → 3 → 3 → 3",
+    "world": 3,
+    "id": 28
+  },
+  {
+    "id": 29,
+    "world": 3,
+    "type": "series",
+    "prompt": "Use equal steps\n3, 6, 9, ?",
+    "answer": "12",
+    "input": "choice",
+    "options": [
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
+    "hints": [
+      "Picture jumps between numbers.",
+      "Compare the first two gaps.",
+      "Make one more jump of that size."
+    ],
+    "explain": "The gap is 3. Add it to 9 to get 12."
+  },
+  {
+    "type": "pairs",
+    "input": "quest",
+    "prompt": "Star twins",
+    "rule": "Flip two cards at a time. Find every pair.",
+    "board": [
+      "🚀",
+      "🌞",
+      "🌎",
+      "🐳",
+      "🐳",
+      "🚀",
+      "🌎",
+      "🌞"
+    ],
+    "answer": "11111111",
+    "options": null,
+    "steps": [
+      2,
+      6,
+      1,
+      7,
+      3,
+      4,
+      0,
+      5
+    ],
+    "hints": [
+      "Name the row and spot of each card.",
+      "Look at new cards in order.",
+      "When a picture looks familiar, try its old spot."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 3 → 7 → 2 → 8 → 4 → 5 → 1 → 6",
+    "world": 3,
+    "id": 30
+  },
+  {
+    "type": "mosaic",
+    "input": "quest",
+    "prompt": "Shape square",
+    "rule": "Change the pale tiles. Each row and column needs all three shapes.",
+    "board": [
+      "0",
+      "0",
+      "2",
+      "1",
+      "2",
+      "0",
+      "2",
+      "0",
+      "0"
+    ],
+    "answer": "012120201",
+    "options": null,
+    "steps": [
+      8,
+      1
+    ],
+    "hints": [
+      "Find a row with one movable tile.",
+      "Rule out shapes already fixed there.",
+      "Check both the row and the column after a change."
+    ],
+    "explain": "Rows from the top. 🔺🟨🔵 / 🟨🔵🔺 / 🔵🔺🟨",
+    "holes": [
+      8,
+      1,
+      7
+    ],
+    "pieces": [
+      "🔺",
+      "🟨",
+      "🔵"
+    ],
+    "world": 3,
+    "id": 31
+  },
+  {
+    "type": "vault",
+    "input": "quest",
+    "prompt": "Secret safe",
+    "rule": "Three different digits from 1 to 5. First + second = 5. Second + third = 8. Total = 10.",
+    "board": [
+      5,
+      8,
+      10
+    ],
+    "answer": "235",
+    "options": null,
+    "steps": [
+      1,
+      2,
+      4
+    ],
+    "hints": [
+      "Which digit is missing from the first pair?",
+      "Subtract the first pair from the total to find the last digit.",
+      "Subtract the second pair to get the first digit."
+    ],
+    "explain": "Last digit = 10 − 5. First digit = 10 − 8. The code is 235.",
+    "world": 3,
+    "id": 32
+  },
+  {
+    "id": 33,
+    "world": 3,
+    "type": "extra",
+    "prompt": "Which one is not a fruit?",
+    "answer": "🚗",
+    "input": "tap",
+    "options": [
+      "🍎",
+      "🚗",
+      "🍐",
+      "🍌"
+    ],
+    "hints": [
+      "Think about what grows on trees.",
+      "Imagine making a fruit salad.",
+      "Which item would you leave out?"
+    ],
+    "explain": "A car is not a fruit."
+  },
+  {
+    "type": "dial",
+    "input": "quest",
+    "prompt": "Set the clock",
+    "rule": "Set 7:45. Change hours and minutes separately.",
+    "board": [
+      4,
+      25
+    ],
+    "answer": "7:45",
+    "options": null,
+    "steps": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hints": [
+      "The short hand shows hours.",
+      "The long hand moves one mark per tap.",
+      "Divide minutes by five to find its mark."
+    ],
+    "explain": "Tap +1 h 3 times, then +5 min 4 times for 7:45.",
+    "world": 4,
+    "id": 34
+  },
+  {
+    "type": "line",
+    "input": "quest",
+    "prompt": "One stroke",
+    "rule": "Visit every light once. End at the flag. No diagonal moves.",
+    "board": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "answer": "4587630",
+    "options": null,
+    "steps": [
+      5,
+      8,
+      7,
+      6,
+      3,
+      0
+    ],
+    "hints": [
+      "Find the narrow passages.",
+      "Save a path to the flag.",
+      "Avoid cutting off any light. Tap back to undo."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 5 → 6 → 9 → 8 → 7 → 4 → 1",
+    "start": 4,
+    "end": 0,
+    "world": 4,
+    "id": 35
+  },
+  {
+    "id": 36,
+    "world": 4,
+    "type": "calendar",
+    "prompt": "Today is Friday. What day is it in 3 days?",
+    "answer": "Mon",
+    "input": "tap",
+    "options": [
+      "Thu",
+      "Sat",
+      "Fri",
+      "Mon"
+    ],
+    "hints": [
+      "Start today at zero.",
+      "Tomorrow is step one.",
+      "After Sunday go back to Monday."
+    ],
+    "explain": "Fri → Sat → Sun → Mon."
+  },
+  {
+    "type": "slide",
+    "input": "quest",
+    "prompt": "Sliding tiles",
+    "rule": "Slide into the gap. Make 1 2 3 above 4 5 and a gap.",
+    "board": [
+      "4",
+      "1",
+      "2",
+      "5",
+      "0",
+      "3"
+    ],
+    "answer": "123450",
+    "options": null,
+    "steps": [
+      3,
+      0,
+      1,
+      2,
+      5
+    ],
+    "hints": [
+      "Watch the gap move.",
+      "Only a tile sharing an edge can slide.",
+      "Move the gap around a square of four tiles."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 4 → 1 → 2 → 3 → 6",
+    "world": 4,
+    "id": 37
+  },
+  {
+    "id": 38,
+    "world": 4,
+    "type": "race",
+    "prompt": "Who is last? Arrows point from front to back.\nWhale → Bug\nOwl → Bug\nBug → Cat",
+    "answer": "Cat",
+    "input": "tap",
+    "options": [
+      "Cat",
+      "Owl",
+      "Whale",
+      "Bug"
+    ],
+    "hints": [
+      "Imagine a line at the swings.",
+      "Follow the arrow heads.",
+      "No arrow points to the first animal. None leaves the last."
+    ],
+    "explain": "Both lines lead to Bug, then to Cat. Cat is last."
+  },
+  {
+    "id": 39,
+    "world": 4,
+    "type": "missing",
+    "prompt": "27 + □ = 51",
+    "answer": "24",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Think of the gap as a jump.",
+      "Jump first to the next ten.",
+      "Add the jumps and check by subtraction."
+    ],
+    "explain": "51 − 27 = 24."
+  },
+  {
+    "id": 40,
+    "world": 4,
+    "type": "repeat",
+    "prompt": "Match the two groups. What is missing?\n🍒?🍒🍍  🍒🍓🍒🍍",
+    "answer": "🍓",
+    "input": "tap",
+    "options": [
+      "🍒",
+      "🍍",
+      "🍎",
+      "🍓"
+    ],
+    "hints": [
+      "Line the groups up.",
+      "Check the starts match.",
+      "Compare the same spot in each group."
+    ],
+    "explain": "The second spot has a strawberry in the complete group."
+  },
+  {
+    "type": "program",
+    "input": "quest",
+    "prompt": "Program Bip",
+    "rule": "Reach the flag in 4 steps. Avoid walls and repeated squares.",
+    "board": [
+      0,
+      3,
+      6,
+      7,
+      8
+    ],
+    "answer": "↓↓→→",
+    "options": null,
+    "steps": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "hints": [
+      "Trace back from the flag.",
+      "Split the route into straight runs.",
+      "Arrows always point the same way on the screen."
+    ],
+    "explain": "Start at the top left. Go ↓ ↓ → →",
+    "world": 4,
+    "id": 41
+  },
+  {
+    "type": "pixels",
+    "input": "quest",
+    "prompt": "Pixel code",
+    "rule": "Numbers count filled squares in each row and column.",
+    "board": [
+      1,
+      3,
+      1,
+      1,
+      3,
+      1
+    ],
+    "answer": "010111010",
+    "options": null,
+    "steps": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "hints": [
+      "Find lines with only one possible fill.",
+      "Zero means empty. Three means full.",
+      "Subtract squares already marked from the number at the edge."
+    ],
+    "explain": "Rows from the top. □■□ / ■■■ / □■□",
+    "world": 4,
+    "id": 42
+  },
+  {
+    "id": 43,
+    "world": 4,
+    "type": "sum",
+    "prompt": "33 + 33 = ?",
+    "answer": "66",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Picture a staircase.",
+      "Start at the larger number.",
+      "Count steps up, not the starting stair."
+    ],
+    "explain": "33 + 30 = 63. Add 3 more to get 66."
+  },
+  {
+    "type": "mirrorart",
+    "input": "quest",
+    "prompt": "Magic mirror",
+    "rule": "Copy the picture below, flipping left and right.",
+    "board": "111110101",
+    "answer": "111011101",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8
+    ],
+    "hints": [
+      "Imagine a vertical mirror.",
+      "The middle column stays put.",
+      "Start each new row with the last square of the old one."
+    ],
+    "explain": "Rows from the top. ■■■ / □■■ / ■□■",
+    "world": 4,
+    "id": 44
+  },
+  {
+    "id": 45,
+    "world": 5,
+    "type": "odd",
+    "prompt": "Spot the different symbol",
+    "answer": "7",
+    "input": "odd",
+    "options": null,
+    "hints": [
+      "Look along one row at a time.",
+      "Compare neighbours.",
+      "Look at the tips or the centre of each shape."
+    ],
+    "explain": "Look in row 3, spot 2. It contains ↑.",
+    "board": [
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↑",
+      "↓"
+    ]
+  },
+  {
+    "id": 46,
+    "world": 5,
+    "type": "boxes",
+    "prompt": "Only one clue is true. Where is the prize?\nNot 🔵 / In 🔵 / In 🟢 / Not 🟡",
+    "answer": "🟡",
+    "input": "tap",
+    "options": [
+      "🔴",
+      "🟢",
+      "🔵",
+      "🟡"
+    ],
+    "hints": [
+      "Try each hiding place.",
+      "Count true clues for each choice.",
+      "The two blue clues are opposites, so the others must be false."
+    ],
+    "explain": "Only yellow makes both non-blue clues false."
+  },
+  {
+    "id": 47,
+    "world": 5,
+    "type": "mul",
+    "prompt": "2 × 4 = ?",
+    "answer": "8",
+    "input": "choice",
+    "options": [
+      "8",
+      "10",
+      "6",
+      "4"
+    ],
+    "hints": [
+      "Picture equal bags.",
+      "The first number counts bags, the next counts items in each.",
+      "Add one equal amount for every bag."
+    ],
+    "explain": "2 × 4 = 8"
+  },
+  {
+    "type": "swap",
+    "input": "quest",
+    "prompt": "Swap planets",
+    "rule": "Tap two pictures to swap. Match the pattern.",
+    "board": [
+      "🌍",
+      "🚀",
+      "⭐",
+      "🌞",
+      "🪐",
+      "🌙"
+    ],
+    "answer": "🌙🌞🪐🚀⭐🌍",
+    "options": null,
+    "steps": [
+      2,
+      4,
+      3,
+      1,
+      5,
+      0
+    ],
+    "hints": [
+      "Compare groups of three.",
+      "Find the first mismatch and locate the picture you need.",
+      "Swap those two and keep the finished part still."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 3 → 5 → 4 → 2 → 6 → 1",
+    "world": 5,
+    "id": 48
+  },
+  {
+    "id": 49,
+    "world": 5,
+    "type": "lamps",
+    "prompt": "Light all lamps in 1 move",
+    "answer": "5",
+    "input": "lamps",
+    "options": null,
+    "hints": [
+      "Imagine flipping a light and its neighbours.",
+      "The outer buttons change two lights.",
+      "In two moves, lights touched twice return to their old state."
+    ],
+    "explain": "Count from the left. Tap 5",
+    "board": "11100"
+  },
+  {
+    "type": "arrows",
+    "input": "quest",
+    "prompt": "Wind arrows",
+    "rule": "Top row points right except the last points down. Bottom left points up, the rest left.",
+    "board": [
+      0,
+      1,
+      3,
+      2,
+      1,
+      3
+    ],
+    "answer": "112033",
+    "options": null,
+    "steps": [
+      0,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4
+    ],
+    "hints": [
+      "Imagine a path around the edge.",
+      "Go clockwise around the corners.",
+      "Check that the arrows make a loop."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 3 → 3 → 3 → 4 → 4 → 5 → 5",
+    "world": 5,
+    "id": 50
+  },
+  {
+    "type": "cogs",
+    "input": "quest",
+    "prompt": "Clockwork",
+    "rule": "Point all arrows up. Each also turns the one to its right.",
+    "board": [
+      3,
+      2,
+      1
+    ],
+    "answer": "000",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "hints": [
+      "Which arrow is independent?",
+      "Turning the right one leaves the left one alone.",
+      "Fix the arrows from left to right."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 2 → 3 → 3",
+    "world": 5,
+    "id": 51
+  },
+  {
+    "type": "vault",
+    "input": "quest",
+    "prompt": "Secret safe",
+    "rule": "Three different digits from 1 to 5. First + second = 8. Second + third = 6. Total = 9.",
+    "board": [
+      8,
+      6,
+      9
+    ],
+    "answer": "351",
+    "options": null,
+    "steps": [
+      2,
+      4,
+      0
+    ],
+    "hints": [
+      "Which digit is missing from the first pair?",
+      "Subtract the first pair from the total to find the last digit.",
+      "Subtract the second pair to get the first digit."
+    ],
+    "explain": "Last digit = 9 − 8. First digit = 9 − 6. The code is 351.",
+    "world": 5,
+    "id": 52
+  },
+  {
+    "type": "mosaic",
+    "input": "quest",
+    "prompt": "Shape square",
+    "rule": "Change the pale tiles. Each row and column needs all three shapes.",
+    "board": [
+      "0",
+      "0",
+      "2",
+      "1",
+      "2",
+      "0",
+      "2",
+      "0",
+      "0"
+    ],
+    "answer": "012120201",
+    "options": null,
+    "steps": [
+      8,
+      1
+    ],
+    "hints": [
+      "Find a row with one movable tile.",
+      "Rule out shapes already fixed there.",
+      "Check both the row and the column after a change."
+    ],
+    "explain": "Rows from the top. 🔺🟨🔵 / 🟨🔵🔺 / 🔵🔺🟨",
+    "holes": [
+      8,
+      1,
+      7,
+      0
+    ],
+    "pieces": [
+      "🔺",
+      "🟨",
+      "🔵"
+    ],
+    "world": 5,
+    "id": 53
+  },
+  {
+    "id": 54,
+    "world": 5,
+    "type": "division",
+    "prompt": "9 : 3 = ?",
+    "answer": "3",
+    "input": "choice",
+    "options": [
+      "5",
+      "2",
+      "3",
+      "1"
+    ],
+    "hints": [
+      "Share counters equally.",
+      "Hand out one each and count rounds.",
+      "Multiply rounds by people to check."
+    ],
+    "explain": "9 : 3 = 3"
+  },
+  {
+    "type": "echo",
+    "input": "quest",
+    "prompt": "Crystal echo",
+    "rule": "Watch the flashes, then repeat their order.",
+    "board": [
+      2,
+      2,
+      3,
+      2,
+      0
+    ],
+    "answer": "22320",
+    "options": null,
+    "steps": [
+      2,
+      2,
+      3,
+      2,
+      0
+    ],
+    "hints": [
+      "Watch once. The round arrow plays it again.",
+      "Remember the flashes in pairs.",
+      "Count repeated flashes separately."
+    ],
+    "explain": "Repeat 3 → 3 → 4 → 3 → 1",
+    "world": 5,
+    "id": 55
+  },
+  {
+    "type": "program",
+    "input": "quest",
+    "prompt": "Program Bip",
+    "rule": "Reach the flag in 5 steps. Avoid walls and repeated squares.",
+    "board": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      7
+    ],
+    "answer": "→→↓←↓",
+    "options": null,
+    "steps": [
+      1,
+      1,
+      2,
+      3,
+      2
+    ],
+    "hints": [
+      "Trace back from the flag.",
+      "Split the route into straight runs.",
+      "Arrows always point the same way on the screen."
+    ],
+    "explain": "Start at the top left. Go → → ↓ ← ↓",
+    "world": 6,
+    "id": 56
+  },
+  {
+    "id": 57,
+    "world": 6,
+    "type": "division",
+    "prompt": "21 : 3 = ?",
+    "answer": "7",
+    "input": "choice",
+    "options": [
+      "9",
+      "10",
+      "3",
+      "7"
+    ],
+    "hints": [
+      "Share counters equally.",
+      "Hand out one each and count rounds.",
+      "Multiply rounds by people to check."
+    ],
+    "explain": "21 : 3 = 7"
+  },
+  {
+    "id": 58,
+    "world": 6,
+    "type": "maze",
+    "prompt": "Guide Bip to the key",
+    "answer": "↓↓→→",
+    "input": "maze",
+    "options": null,
+    "hints": [
+      "Work back from the key.",
+      "Rule out dead ends.",
+      "Trace the path backwards, then walk it forwards."
+    ],
+    "explain": "Start at the top left. Go ↓ ↓ → →",
+    "board": [
+      0,
+      1,
+      3,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "type": "balance",
+    "input": "quest",
+    "prompt": "Balance the scales",
+    "rule": "Pick weights for 37 kg. Tap again to remove.",
+    "board": [
+      16,
+      4,
+      2,
+      1,
+      8,
+      32
+    ],
+    "answer": "37",
+    "options": null,
+    "steps": [
+      5,
+      3,
+      1
+    ],
+    "hints": [
+      "Ignore weights above the target.",
+      "Try the largest weight that fits.",
+      "Subtract the chosen weights and fill the gap."
+    ],
+    "explain": "32 + 1 + 4 = 37",
+    "world": 6,
+    "id": 59
+  },
+  {
+    "type": "pairs",
+    "input": "quest",
+    "prompt": "Star twins",
+    "rule": "Flip two cards at a time. Find every pair.",
+    "board": [
+      "🐳",
+      "🐳",
+      "🚀",
+      "🌎",
+      "🌞",
+      "🚀",
+      "🌞",
+      "🌎"
+    ],
+    "answer": "11111111",
+    "options": null,
+    "steps": [
+      3,
+      7,
+      4,
+      6,
+      0,
+      1,
+      2,
+      5
+    ],
+    "hints": [
+      "Name the row and spot of each card.",
+      "Look at new cards in order.",
+      "When a picture looks familiar, try its old spot."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 4 → 8 → 5 → 7 → 1 → 2 → 3 → 6",
+    "world": 6,
+    "id": 60
+  },
+  {
+    "id": 61,
+    "world": 6,
+    "type": "clock",
+    "prompt": "What time is it?\n🕢",
+    "answer": "7:30",
+    "input": "choice",
+    "options": [
+      "7:30",
+      "8:00",
+      "8:30",
+      "7:00"
+    ],
+    "hints": [
+      "The long hand shows minutes.",
+      "Use the hour the short hand just passed.",
+      "Each number adds five minutes from the top."
+    ],
+    "explain": "The hour hand passed 7. The long hand shows 30 minutes. It is 7:30."
+  },
+  {
+    "type": "slide",
+    "input": "quest",
+    "prompt": "Sliding tiles",
+    "rule": "Slide into the gap. Make 1 2 3 above 4 5 and a gap.",
+    "board": [
+      "0",
+      "1",
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": "123450",
+    "options": null,
+    "steps": [
+      1,
+      4,
+      5,
+      2,
+      1,
+      4,
+      5
+    ],
+    "hints": [
+      "Watch the gap move.",
+      "Only a tile sharing an edge can slide.",
+      "Move the gap around a square of four tiles."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 2 → 5 → 6 → 3 → 2 → 5 → 6",
+    "world": 6,
+    "id": 62
+  },
+  {
+    "id": 63,
+    "world": 6,
+    "type": "mul",
+    "prompt": "5 × 9 = ?",
+    "answer": "45",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Picture equal bags.",
+      "The first number counts bags, the next counts items in each.",
+      "Add one equal amount for every bag."
+    ],
+    "explain": "5 × 9 = 45"
+  },
+  {
+    "type": "word",
+    "input": "quest",
+    "prompt": "Build a word",
+    "rule": "A colourful arc after rain.",
+    "board": [
+      "A",
+      "I",
+      "N",
+      "B",
+      "O",
+      "W",
+      "R"
+    ],
+    "answer": "RAINBOW",
+    "options": null,
+    "steps": [
+      6,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "hints": [
+      "Say the name of the object out loud.",
+      "Find the first sound.",
+      "The first letter is R. Say the word slowly."
+    ],
+    "explain": "Spell it like this. R · A · I · N · B · O · W",
+    "world": 6,
+    "id": 64
+  },
+  {
+    "id": 65,
+    "world": 6,
+    "type": "turn",
+    "prompt": "Bip faces ↓. Turn right three times, 90° each time. Which way now?",
+    "answer": "→",
+    "input": "tap",
+    "options": [
+      "→",
+      "↑",
+      "↓",
+      "←"
+    ],
+    "hints": [
+      "Point a pencil like Bip.",
+      "A turn is a quarter of a clock.",
+      "Two turns reverse you. Four bring you back."
+    ],
+    "explain": "↓ then ← then ↑ then →."
+  },
+  {
+    "type": "mirrorart",
+    "input": "quest",
+    "prompt": "Magic mirror",
+    "rule": "Copy the picture below, flipping left and right.",
+    "board": "010100001",
+    "answer": "010001100",
+    "options": null,
+    "steps": [
+      1,
+      5,
+      6
+    ],
+    "hints": [
+      "Imagine a vertical mirror.",
+      "The middle column stays put.",
+      "Start each new row with the last square of the old one."
+    ],
+    "explain": "Rows from the top. □■□ / □□■ / ■□□",
+    "world": 6,
+    "id": 66
+  },
+  {
+    "type": "pixels",
+    "input": "quest",
+    "prompt": "Pixel code",
+    "rule": "Numbers count filled squares in each row and column.",
+    "board": [
+      2,
+      2,
+      0,
+      2,
+      2,
+      0
+    ],
+    "answer": "110110000",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "hints": [
+      "Find lines with only one possible fill.",
+      "Zero means empty. Three means full.",
+      "Subtract squares already marked from the number at the edge."
+    ],
+    "explain": "Rows from the top. ■■□ / ■■□ / □□□",
+    "world": 7,
+    "id": 67
+  },
+  {
+    "id": 68,
+    "world": 7,
+    "type": "mirror",
+    "prompt": "Read 5129 backwards. Then swap the first two digits.",
+    "answer": "2915",
+    "input": "tap",
+    "options": [
+      "2915",
+      "2591",
+      "9251",
+      "2159"
+    ],
+    "hints": [
+      "Read from the end.",
+      "Cover each digit as you go.",
+      "Reverse first and only then make any extra swap."
+    ],
+    "explain": "Reverse to get 9215. Swap the first two to get 2915."
+  },
+  {
+    "id": 69,
+    "world": 7,
+    "type": "fraction",
+    "prompt": "What part is blue?\n🟦🟦⬜⬜",
+    "answer": "1/2",
+    "input": "choice",
+    "options": [
+      "4/4",
+      "1/2",
+      "3/4",
+      "1/4"
+    ],
+    "hints": [
+      "Think of a chocolate bar.",
+      "Count all pieces for the bottom number.",
+      "Group matching pieces into equal blocks."
+    ],
+    "explain": "Two of four pieces are blue. That is 1/2."
+  },
+  {
+    "type": "echo",
+    "input": "quest",
+    "prompt": "Crystal echo",
+    "rule": "Watch the flashes, then repeat their order.",
+    "board": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1
+    ],
+    "answer": "333331",
+    "options": null,
+    "steps": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1
+    ],
+    "hints": [
+      "Watch once. The round arrow plays it again.",
+      "Remember the flashes in pairs.",
+      "Count repeated flashes separately."
+    ],
+    "explain": "Repeat 4 → 4 → 4 → 4 → 4 → 2",
+    "world": 7,
+    "id": 70
+  },
+  {
+    "id": 71,
+    "world": 7,
+    "type": "bracket",
+    "prompt": "(6 + 8) × 3 = ?",
+    "answer": "42",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Start inside the brackets.",
+      "That is one group.",
+      "Add two groups and then one more."
+    ],
+    "explain": "6 + 8 = 14. Then 14 × 3 = 42."
+  },
+  {
+    "type": "arrows",
+    "input": "quest",
+    "prompt": "Wind arrows",
+    "rule": "Top row points right except the last points down. Bottom left points up, the rest left.",
+    "board": [
+      2,
+      3,
+      3,
+      1,
+      0,
+      1
+    ],
+    "answer": "112033",
+    "options": null,
+    "steps": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5
+    ],
+    "hints": [
+      "Imagine a path around the edge.",
+      "Go clockwise around the corners.",
+      "Check that the arrows make a loop."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 1 → 1 → 2 → 2 → 3 → 3 → 3 → 4 → 4 → 4 → 5 → 5 → 5 → 6 → 6",
+    "world": 7,
+    "id": 72
+  },
+  {
+    "type": "dial",
+    "input": "quest",
+    "prompt": "Set the clock",
+    "rule": "Set 9:20. Change hours and minutes separately.",
+    "board": [
+      5,
+      5
+    ],
+    "answer": "9:20",
+    "options": null,
+    "steps": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "hints": [
+      "The short hand shows hours.",
+      "The long hand moves one mark per tap.",
+      "Divide minutes by five to find its mark."
+    ],
+    "explain": "Tap +1 h 4 times, then +5 min 3 times for 9:20.",
+    "world": 7,
+    "id": 73
+  },
+  {
+    "type": "line",
+    "input": "quest",
+    "prompt": "One stroke",
+    "rule": "Visit every light once. End at the flag. No diagonal moves.",
+    "board": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "answer": "21034587",
+    "options": null,
+    "steps": [
+      1,
+      0,
+      3,
+      4,
+      5,
+      8,
+      7
+    ],
+    "hints": [
+      "Find the narrow passages.",
+      "Save a path to the flag.",
+      "Avoid cutting off any light. Tap back to undo."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 3 → 2 → 1 → 4 → 5 → 6 → 9 → 8",
+    "start": 2,
+    "end": 7,
+    "world": 7,
+    "id": 74
+  },
+  {
+    "id": 75,
+    "world": 7,
+    "type": "rebus",
+    "prompt": "⭐ + ⭐ = 12\n⭐ = ?",
+    "answer": "6",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Matching stars have the same value.",
+      "Set aside any plain number added to the stars.",
+      "Share the remaining total equally."
+    ],
+    "explain": "Share 12 equally. Each star is 6."
+  },
+  {
+    "id": 76,
+    "world": 7,
+    "type": "sort",
+    "prompt": "Order from smallest to largest",
+    "answer": "13 38 39 87",
+    "input": "drag",
+    "options": [
+      "87",
+      "38",
+      "13",
+      "39"
+    ],
+    "hints": [
+      "Imagine a number line.",
+      "Compare tens, then ones.",
+      "Read downwards and swap any pair that goes down."
+    ],
+    "explain": "Compare tens, then ones. 13 < 38 < 39 < 87"
+  },
+  {
+    "type": "swap",
+    "input": "quest",
+    "prompt": "Swap planets",
+    "rule": "Tap two pictures to swap. Match the pattern.",
+    "board": [
+      "🚀",
+      "🪐",
+      "🌍",
+      "🌙",
+      "⭐",
+      "🌞"
+    ],
+    "answer": "🌞🌙⭐🪐🌍🚀",
+    "options": null,
+    "steps": [
+      3,
+      1,
+      4,
+      2,
+      5,
+      0
+    ],
+    "hints": [
+      "Compare groups of three.",
+      "Find the first mismatch and locate the picture you need.",
+      "Swap those two and keep the finished part still."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 4 → 2 → 5 → 3 → 6 → 1",
+    "world": 7,
+    "id": 77
+  },
+  {
+    "id": 78,
+    "world": 8,
+    "type": "calendar",
+    "prompt": "Today is Friday. What day is it in 5 days?",
+    "answer": "Wed",
+    "input": "tap",
+    "options": [
+      "Tue",
+      "Sat",
+      "Fri",
+      "Wed"
+    ],
+    "hints": [
+      "Start today at zero.",
+      "Tomorrow is step one.",
+      "After Sunday go back to Monday."
+    ],
+    "explain": "Fri → Sat → Sun → Mon → Tue → Wed."
+  },
+  {
+    "type": "cogs",
+    "input": "quest",
+    "prompt": "Clockwork",
+    "rule": "Point all arrows up. Each also turns the one to its right.",
+    "board": [
+      3,
+      0,
+      0
+    ],
+    "answer": "000",
+    "options": null,
+    "steps": [
+      0,
+      1,
+      1,
+      1,
+      2
+    ],
+    "hints": [
+      "Which arrow is independent?",
+      "Turning the right one leaves the left one alone.",
+      "Fix the arrows from left to right."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 2 → 2 → 2 → 3",
+    "world": 8,
+    "id": 79
+  },
+  {
+    "type": "pairs",
+    "input": "quest",
+    "prompt": "Star twins",
+    "rule": "Flip two cards at a time. Find every pair.",
+    "board": [
+      "🌎",
+      "🚀",
+      "🐳",
+      "🚀",
+      "🌎",
+      "🌞",
+      "🐳",
+      "🌞"
+    ],
+    "answer": "11111111",
+    "options": null,
+    "steps": [
+      0,
+      4,
+      5,
+      7,
+      2,
+      6,
+      1,
+      3
+    ],
+    "hints": [
+      "Name the row and spot of each card.",
+      "Look at new cards in order.",
+      "When a picture looks familiar, try its old spot."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 1 → 5 → 6 → 8 → 3 → 7 → 2 → 4",
+    "world": 8,
+    "id": 80
+  },
+  {
+    "id": 81,
+    "world": 8,
+    "type": "sort",
+    "prompt": "Order from smallest to largest",
+    "answer": "26 77 93 94",
+    "input": "drag",
+    "options": [
+      "94",
+      "93",
+      "26",
+      "77"
+    ],
+    "hints": [
+      "Imagine a number line.",
+      "Compare tens, then ones.",
+      "Read downwards and swap any pair that goes down."
+    ],
+    "explain": "Compare tens, then ones. 26 < 77 < 93 < 94"
+  },
+  {
+    "id": 82,
+    "world": 8,
+    "type": "maze",
+    "prompt": "Guide Bip to the key",
+    "answer": "→→↓↓",
+    "input": "maze",
+    "options": null,
+    "hints": [
+      "Work back from the key.",
+      "Rule out dead ends.",
+      "Trace the path backwards, then walk it forwards."
+    ],
+    "explain": "Start at the top left. Go → → ↓ ↓",
+    "board": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+    ]
+  },
+  {
+    "id": 83,
+    "world": 8,
+    "type": "boxes",
+    "prompt": "Only one clue is true. Where is the prize?\nIn 🟡 / Not 🔵 / In 🔵 / Not 🟢",
+    "answer": "🟢",
+    "input": "tap",
+    "options": [
+      "🔵",
+      "🔴",
+      "🟡",
+      "🟢"
+    ],
+    "hints": [
+      "Try each hiding place.",
+      "Count true clues for each choice.",
+      "The two blue clues are opposites, so the others must be false."
+    ],
+    "explain": "Only green makes both non-blue clues false."
+  },
+  {
+    "type": "mosaic",
+    "input": "quest",
+    "prompt": "Shape square",
+    "rule": "Change the pale tiles. Each row and column needs all three shapes.",
+    "board": [
+      "0",
+      "0",
+      "2",
+      "0",
+      "2",
+      "0",
+      "2",
+      "0",
+      "0"
+    ],
+    "answer": "012120201",
+    "options": null,
+    "steps": [
+      8,
+      1,
+      3
+    ],
+    "hints": [
+      "Find a row with one movable tile.",
+      "Rule out shapes already fixed there.",
+      "Check both the row and the column after a change."
+    ],
+    "explain": "Rows from the top. 🔺🔵🟨 / 🔵🟨🔺 / 🟨🔺🔵",
+    "holes": [
+      8,
+      1,
+      7,
+      0,
+      3
+    ],
+    "pieces": [
+      "🔺",
+      "🔵",
+      "🟨"
+    ],
+    "world": 8,
+    "id": 84
+  },
+  {
+    "id": 85,
+    "world": 8,
+    "type": "grid",
+    "prompt": "Which shape is missing? No repeats in a row.\n◆  ·  ■  ●\n●  ◆  ·  ■\n■  ●  ◆  ·\n?  ■  ●  ◆",
+    "answer": "▲",
+    "input": "tap",
+    "options": [
+      "◆",
+      "●",
+      "■",
+      "▲"
+    ],
+    "hints": [
+      "Look only at the row with the question mark.",
+      "Cross out each shape in that row.",
+      "Check which shape is left."
+    ],
+    "explain": "Cross out the shapes already in the row. The missing one is ▲"
+  },
+  {
+    "type": "vault",
+    "input": "quest",
+    "prompt": "Secret safe",
+    "rule": "Three different digits from 1 to 5. First + second = 8. Second + third = 4. Total = 9.",
+    "board": [
+      8,
+      4,
+      9
+    ],
+    "answer": "531",
+    "options": null,
+    "steps": [
+      4,
+      2,
+      0
+    ],
+    "hints": [
+      "Which digit is missing from the first pair?",
+      "Subtract the first pair from the total to find the last digit.",
+      "Subtract the second pair to get the first digit."
+    ],
+    "explain": "Last digit = 9 − 8. First digit = 9 − 4. The code is 531.",
+    "world": 8,
+    "id": 86
+  },
+  {
+    "type": "word",
+    "input": "quest",
+    "prompt": "Build a word",
+    "rule": "It orbits a star.",
+    "board": [
+      "L",
+      "A",
+      "N",
+      "E",
+      "T",
+      "P"
+    ],
+    "answer": "PLANET",
+    "options": null,
+    "steps": [
+      5,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "hints": [
+      "Say the name of the object out loud.",
+      "Find the first sound.",
+      "The first letter is P. Say the word slowly."
+    ],
+    "explain": "Spell it like this. P · L · A · N · E · T",
+    "world": 8,
+    "id": 87
+  },
+  {
+    "type": "balance",
+    "input": "quest",
+    "prompt": "Balance the scales",
+    "rule": "Pick weights for 7 kg. Tap again to remove.",
+    "board": [
+      2,
+      4,
+      16,
+      1,
+      8,
+      32
+    ],
+    "answer": "7",
+    "options": null,
+    "steps": [
+      1,
+      3,
+      0
+    ],
+    "hints": [
+      "Ignore weights above the target.",
+      "Try the largest weight that fits.",
+      "Subtract the chosen weights and fill the gap."
+    ],
+    "explain": "4 + 1 + 2 = 7",
+    "world": 8,
+    "id": 88
+  },
+  {
+    "type": "pixels",
+    "input": "quest",
+    "prompt": "Pixel code",
+    "rule": "Numbers count filled squares in each row and column.",
+    "board": [
+      1,
+      2,
+      2,
+      0,
+      2,
+      3
+    ],
+    "answer": "001011011",
+    "options": null,
+    "steps": [
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "hints": [
+      "Find lines with only one possible fill.",
+      "Zero means empty. Three means full.",
+      "Subtract squares already marked from the number at the edge."
+    ],
+    "explain": "Rows from the top. □□■ / □■■ / □■■",
+    "world": 9,
+    "id": 89
+  },
+  {
+    "id": 90,
+    "world": 9,
+    "type": "lamps",
+    "prompt": "Light all lamps in 2 moves",
+    "answer": "34",
+    "input": "lamps",
+    "options": null,
+    "hints": [
+      "Imagine flipping a light and its neighbours.",
+      "The outer buttons change two lights.",
+      "In two moves, lights touched twice return to their old state."
+    ],
+    "explain": "Count from the left. Tap 3 → 4",
+    "board": "10110"
+  },
+  {
+    "id": 91,
+    "world": 9,
+    "type": "memory",
+    "prompt": "Remember the code. Enter it when it disappears.",
+    "answer": "126",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Picture each digit as an object.",
+      "Say the digits with a pause before the last.",
+      "Watch again and imagine the keys."
+    ],
+    "explain": "Read from left to right. 1 → 2 → 6"
+  },
+  {
+    "id": 92,
+    "world": 9,
+    "type": "rebus",
+    "prompt": "⭐ + ⭐ + 5 = 23\n⭐ = ?",
+    "answer": "9",
+    "input": "keypad",
+    "options": null,
+    "hints": [
+      "Matching stars have the same value.",
+      "Set aside any plain number added to the stars.",
+      "Share the remaining total equally."
+    ],
+    "explain": "23 − 5 = 18. Half of 18 is 9."
+  },
+  {
+    "type": "program",
+    "input": "quest",
+    "prompt": "Program Bip",
+    "rule": "Reach the flag in 5 steps. Avoid walls and repeated squares.",
+    "board": [
+      0,
+      3,
+      6,
+      7,
+      4,
+      5
+    ],
+    "answer": "↓↓→↑→",
+    "options": null,
+    "steps": [
+      2,
+      2,
+      1,
+      0,
+      1
+    ],
+    "hints": [
+      "Trace back from the flag.",
+      "Split the route into straight runs.",
+      "Arrows always point the same way on the screen."
+    ],
+    "explain": "Start at the top left. Go ↓ ↓ → ↑ →",
+    "world": 9,
+    "id": 93
+  },
+  {
+    "id": 94,
+    "world": 9,
+    "type": "maze",
+    "prompt": "Guide Bip to the key",
+    "answer": "↓↓→→",
+    "input": "maze",
+    "options": null,
+    "hints": [
+      "Work back from the key.",
+      "Rule out dead ends.",
+      "Trace the path backwards, then walk it forwards."
+    ],
+    "explain": "Start at the top left. Go ↓ ↓ → →",
+    "board": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "type": "slide",
+    "input": "quest",
+    "prompt": "Sliding tiles",
+    "rule": "Slide into the gap. Make 1 2 3 above 4 5 and a gap.",
+    "board": [
+      "4",
+      "3",
+      "0",
+      "2",
+      "1",
+      "5"
+    ],
+    "answer": "123450",
+    "options": null,
+    "steps": [
+      1,
+      0,
+      3,
+      4,
+      1,
+      0,
+      3,
+      4,
+      5
+    ],
+    "hints": [
+      "Watch the gap move.",
+      "Only a tile sharing an edge can slide.",
+      "Move the gap around a square of four tiles."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 2 → 1 → 4 → 5 → 2 → 1 → 4 → 5 → 6",
+    "world": 9,
+    "id": 95
+  },
+  {
+    "type": "line",
+    "input": "quest",
+    "prompt": "One stroke",
+    "rule": "Visit every light once. End at the flag. No diagonal moves.",
+    "board": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "answer": "76341258",
+    "options": null,
+    "steps": [
+      6,
+      3,
+      4,
+      1,
+      2,
+      5,
+      8
+    ],
+    "hints": [
+      "Find the narrow passages.",
+      "Save a path to the flag.",
+      "Avoid cutting off any light. Tap back to undo."
+    ],
+    "explain": "Number spots from left to right, row by row. Tap 8 → 7 → 4 → 5 → 2 → 3 → 6 → 9",
+    "start": 7,
+    "end": 8,
+    "world": 9,
+    "id": 96
+  },
+  {
+    "type": "mirrorart",
+    "input": "quest",
+    "prompt": "Magic mirror",
+    "rule": "Copy the picture below, flipping left and right.",
+    "board": "101110011",
+    "answer": "101011110",
+    "options": null,
+    "steps": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hints": [
+      "Imagine a vertical mirror.",
+      "The middle column stays put.",
+      "Start each new row with the last square of the old one."
+    ],
+    "explain": "Rows from the top. ■□■ / □■■ / ■■□",
+    "world": 9,
+    "id": 97
+  },
+  {
+    "type": "dial",
+    "input": "quest",
+    "prompt": "Set the clock",
+    "rule": "Set 11:55. Change hours and minutes separately.",
+    "board": [
+      6,
+      20
+    ],
+    "answer": "11:55",
+    "options": null,
+    "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hints": [
+      "The short hand shows hours.",
+      "The long hand moves one mark per tap.",
+      "Divide minutes by five to find its mark."
+    ],
+    "explain": "Tap +1 h 5 times, then +5 min 7 times for 11:55.",
+    "world": 9,
+    "id": 98
+  },
+  {
+    "id": 99,
+    "world": 9,
+    "type": "two",
+    "prompt": "Bip has 5 packs of 6 parts. He uses 4 parts. How many are left?",
+    "answer": "26",
+    "input": "choice",
+    "options": [
+      "24",
+      "22",
+      "29",
+      "26"
+    ],
+    "hints": [
+      "All packs were full.",
+      "Multiply the pack size by the number of packs.",
+      "Take away the used parts only once."
+    ],
+    "explain": "5 × 6 = 30. Then 30 − 4 = 26."
+  }
+]

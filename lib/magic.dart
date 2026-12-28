@@ -65,7 +65,7 @@ extension Gallery on _Home {
      LayoutBuilder(builder:(c,b){
        final side=(b.maxWidth-10)/2;
        return group([for(int i=j*8;i<(j==3?33:j*8+8);i++)
-         Semantics(button:true,label:i<total~/9?names[i]:'Откроется за ${(i+1)*9} звёзд',
+         Semantics(button:true,label:tr(i<total~/9?names[i]:'Откроется за ${(i+1)*9} звёзд'),
            child:GestureDetector(key:ValueKey('sticker$i'),onTap:()=>inspect(i),
              child:Container(width:side,height:side,decoration:enamel(light:i<total~/9),
                alignment:Alignment.center,
@@ -80,7 +80,7 @@ extension Gallery on _Home {
  ];
 }
 
-Widget crest(String title,double size)=>FittedBox(fit:BoxFit.scaleDown,child:Text(title,
+Widget crest(String title,double size)=>FittedBox(fit:BoxFit.scaleDown,child:Text(tr(title),
   style:TextStyle(fontSize:size,height:1.1,fontWeight:FontWeight.w900,
     color:const Color(0xffffe578),shadows:const [
       Shadow(color:Color(0xffaf5011),offset:Offset(0,3)),

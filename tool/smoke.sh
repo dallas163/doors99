@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -exuo pipefail
-app=org.bip.doors99.fairytale
+app=org.bip.doors99.starlight
 # Only the disposable API 26 Google APIs emulator uses these commands.
 adb root
 adb wait-for-device
@@ -64,11 +64,15 @@ tap Играть
 tap 'Продолжить • 1'
 tap 8
 sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+launch
+tap 'Дверь 2'
+adb shell input keyevent KEYCODE_HOME
+sleep 2
 adb shell am force-stop "$app"
 launch
 sleep 5
-tap Играть
-tap 'Продолжить • 2'
 tap 'Дверь 2'
 
 adb shell dumpsys connectivity > /tmp/net.txt

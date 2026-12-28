@@ -86,6 +86,39 @@ void main(){
      expect(find.text(name).hitTestable(),findsOneWidget);
    }
  });
+ testWidgets('Дверь 90 в один экран, восстановление хода и выбор языка',(t)async{
+   await t.binding.setSurfaceSize(const Size(360,748));
+   addTearDown(()=>t.binding.setSurfaceSize(null));
+   SharedPreferences.setMockInitialValues({'first':89});
+   final p=await SharedPreferences.getInstance();
+   final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
+   Future<void> tap(Finder f)async{
+     await t.ensureVisible(f);await t.tap(f);await t.pump();await t.pump(const Duration(milliseconds:600));
+   }
+   await t.pumpWidget(Game(levels,p));await t.pump(const Duration(seconds:5));await t.pump();await t.pump(const Duration(seconds:1));
+   await tap(find.text('Сразу в комнату 90'));
+   expect(find.byType(SingleChildScrollView),findsNothing);
+   expect(find.text('Подсказка 3').hitTestable(),findsOneWidget);
+   Finder lamp(int i)=>find.byKey(ValueKey('lamp$i'));
+   expect(t.getCenter(lamp(0)).dy,t.getCenter(lamp(4)).dy);
+   await tap(lamp(2));
+   t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+   await t.pump();
+   t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+   await t.pumpWidget(const SizedBox());
+   await t.pumpWidget(Game(levels,p));await t.pump(const Duration(milliseconds:500));
+   expect(find.text('Дверь 90'),findsOneWidget);
+   await tap(lamp(3));await t.pump(const Duration(seconds:2));await t.pump();
+   expect(p.getInt('room89'),3);
+   await tap(find.text('‹ Карта'));await tap(find.text('⚙'));
+   await tap(find.text('English'));
+   await t.runAsync(()async{await Future<void>.delayed(const Duration(milliseconds:300));});
+   await t.pump();await t.pump(const Duration(milliseconds:500));
+   expect(find.text('Settings'),findsOneWidget);
+   await tap(find.text('Map'));await tap(find.text('Continue • 91'));
+   expect(find.text('Door 91'),findsOneWidget);
+   await t.pump(const Duration(seconds:6));
+ });
  test('Оценка',(){
    expect(score(1,0),3);expect(score(3,1),2);expect(score(4,0),1);
  });
@@ -199,6 +232,14 @@ void main(){
        await press('Продолжить • ${n+1}');
      }
    }
+   expect(find.byType(BipFilm),findsOneWidget);
+   await t.pump(const Duration(seconds:6));
+   await t.tap(find.text('На паузу'));await t.pump();
+   await t.pump(const Duration(seconds:31));
+   expect(find.text('Продолжить'),findsOneWidget);
+   await t.tap(find.text('Продолжить'));await t.pump();
+   for(int i=0;i<6;i++){await t.pump(const Duration(seconds:5));}
+   await t.pump();
    expect(find.text('Все 99 дверей открыты!'),findsOneWidget);
  },timeout:const Timeout(Duration(minutes:4)));
 }

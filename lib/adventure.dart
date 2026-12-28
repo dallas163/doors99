@@ -53,7 +53,7 @@ extension Adventure on _Home {
      ]))))),
    child
  ]));
- Widget title()=>Semantics(label:'99 комнат Артёма',child:ExcludeSemantics(
+ Widget title()=>Semantics(label:tr('99 комнат Артёма'),child:ExcludeSemantics(
    child:RepaintBoundary(child:AnimatedBuilder(animation:clock,builder:(c,v){
      final phase=clock.value*4*pi;
      return Transform.translate(offset:Offset(0,3*sin(phase)),child:FittedBox(
@@ -63,7 +63,7 @@ extension Adventure on _Home {
              Transform.rotate(angle:phase+i*pi/4,child:Transform.scale(scale:1+.15*cos(phase+i),child:const Icon(Icons.auto_awesome,size:32,color:mint))),
              if(i==0)crest(' 99 комнат ',45)
            ]]),
-         Transform.scale(scale:1+.028*sin(phase),child:Text('Артёма',style:TextStyle(
+         Transform.scale(scale:1+.028*sin(phase),child:Text(tr('Артёма'),style:TextStyle(
            color:Color.lerp(gold,Colors.white,.5+.5*sin(phase)),height:1.04,fontSize:61,fontWeight:FontWeight.w900,
            shadows:const [Shadow(color:Color(0xff994014),offset:Offset(0,3)),Shadow(color:magicNight,blurRadius:6,offset:Offset(0,5))]))),
          const SizedBox(height:6),
@@ -83,7 +83,7 @@ extension Adventure on _Home {
        ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:done/99,minHeight:7,color:mint,backgroundColor:Colors.white24)),
        const SizedBox(height:10),
        SizedBox(width:double.infinity,child:btn('Играть',(){pulse();go('map');},gold,26)),
-       if(done>0&&done<99)Padding(padding:const EdgeInsets.only(top:7),child:SizedBox(width:double.infinity,child:btn('Сразу в комнату ${done+1}',()=>play(done),mint,17))),
+       if((done>0||first>0)&&nextDoor>=0)Padding(padding:const EdgeInsets.only(top:7),child:SizedBox(width:double.infinity,child:btn('Сразу в комнату ${nextDoor+1}',()=>play(nextDoor),mint,17))),
        const SizedBox(height:7),
        Row(children:[Expanded(child:btn('Наклейки',()=>go('album'),Colors.white,16)),const SizedBox(width:7),Expanded(child:btn('Настройки',()=>go('settings'),mint,16))]),
        const SizedBox(height:7),

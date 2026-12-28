@@ -81,7 +81,21 @@ class RouteScene extends CustomPainter{
      m.box(0,36,5,39,49,7,col);
      if(current)m.box(0,72+sin(t*pi*4)*4,0,10,10,10,gold,angle:t*2*pi);
      words(c,'${w*11+j+1}',m.point(0,40,11),19,locked?Colors.white:ink);
-     words(c,locked?'🔒':scores[j]==0?'▶':'★'*scores[j],m.point(0,18,16),13,ink);
+     if(locked)words(c,'🔒',m.point(0,61,16),13,ink);
+     final strip=p+const Offset(0,32);
+     c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center:strip,width:62,height:21),const Radius.circular(10)),Paint()..color=magicNight);
+     for(int k=0;k<3;k++){
+       final center=strip+Offset((k-1)*19.0,0);
+       final path=Path();
+       for(int v=0;v<10;v++){
+         final a=pi*v/5-pi/2;
+         final point=center+Offset(cos(a),sin(a))*(v.isEven?8.8:4.2);
+         if(v==0){path.moveTo(point.dx,point.dy);}else{path.lineTo(point.dx,point.dy);}
+       }
+       path.close();
+       if(k<scores[j])c.drawPath(path,Paint()..color=gold);
+       c.drawPath(path,Paint()..style=PaintingStyle.stroke..strokeWidth=1.25..color=k<scores[j]?const Color(0xffffef9c):const Color(0xffafbce2));
+     }
    }
    final medallion=Offset(s.width*.2,380+sin(2*pi*t)*4);
    c.drawCircle(medallion,38,Paint()..color=tint(w).withAlpha(80));

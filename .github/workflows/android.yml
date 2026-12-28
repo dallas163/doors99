@@ -28,6 +28,7 @@ jobs:
       - run: flutter test
       - run: python3 -m unittest discover tool
       - run: python3 tool/levels.py --check
+      - run: python3 tool/english.py --check
       - run: flutter build apk --release
       - run: |
           cp build/app/outputs/flutter-apk/app-release.apk doors99.apk
@@ -83,6 +84,6 @@ jobs:
           fi
           flags=()
           if [[ "$tag" == v0.* ]]; then flags+=(--prerelease); fi
-          gh release create "$tag" doors99.apk --verify-tag --title "99 комнат Артёма $tag" --notes "99 комнат Артёма. Девять хранителей, кристаллы и руны, волшебный фонарь, новые подсказки и меню без прокрутки. Прогресс отдельный. Скачайте doors99.apk для Android." "${flags[@]}"
+          gh release create "$tag" doors99.apk --verify-tag --title "99 комнат Артёма $tag" --notes "99 комнат Артёма. Комнаты без прокрутки, сохранение ходов, русский и английский языки, золотые звёзды и мультфильм о Бипе. Прогресс отдельный. Скачайте doors99.apk для Android." "${flags[@]}"
           curl -fLsS "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/doors99.apk" --retry 5 --retry-all-errors -o public.apk
           cmp doors99.apk public.apk

@@ -1,5 +1,5 @@
 name: doors99
-version: 1.5.0+150
+version: 1.6.0+160
 environment:
   sdk: '>=3.6.0 <4.0.0'
 dependencies:
@@ -15,5 +15,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/levels/levels.json
+    - assets/levels/en.json
     - assets/gates/
     - assets/magic/

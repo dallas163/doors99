@@ -4,7 +4,8 @@ class Quest extends StatefulWidget {
  final Level data;
  final ValueChanged<String> submit;
  final VoidCallback tick;
- const Quest(this.data,this.submit,this.tick,{super.key});
+ final Level? initial;
+ const Quest(this.data,this.submit,this.tick,{super.key,this.initial});
  @override
  State<Quest> createState()=>_Quest();
 }
@@ -21,7 +22,18 @@ class _Quest extends State<Quest>{
  bool playing=false;
  Timer? timer;
  @override
- void initState(){super.initState();reset();}
+ void initState(){
+   super.initState();
+   reset();
+   final d=widget.initial;
+   if(d==null)return;
+   cells=List<String>.from(d['cells']);
+   taps..clear()..addAll(List<int>.from(d['taps']));
+   marked.addAll(List<int>.from(d['marked']));
+   pick=d['pick'];bot=d['bot'];
+   if(mode=='echo'&&d['playing']==false){timer?.cancel();playing=false;flash=-1;}
+ }
+ Level snapshot()=>{'cells':cells,'taps':taps,'marked':marked.toList(),'pick':pick,'bot':bot,'playing':playing};
  @override
  void dispose(){timer?.cancel();super.dispose();}
  void reset(){
@@ -130,7 +142,7 @@ class _Quest extends State<Quest>{
    widget.submit(value);
  }
  Widget keyTile(int i,String s,{bool on=false,bool fixed=false,double width=60,Widget? art}){
-   return Semantics(label:'Плитка ${i+1}',child:GestureDetector(
+   return Semantics(label:tr('Плитка ${i+1}'),child:GestureDetector(
      key:ValueKey('move$i'),onTap:fixed||playing?null:()=>tap(i),
      child:AnimatedContainer(duration:const Duration(milliseconds:155),width:width,height:56,
        alignment:Alignment.center,
@@ -140,7 +152,7 @@ class _Quest extends State<Quest>{
          boxShadow:[BoxShadow(offset:const Offset(0,3),color:on?const Color(0xffd68227):const Color(0xff679dce))]),
        child:art??AnimatedSwitcher(duration:const Duration(milliseconds:150),
          transitionBuilder:(child,a)=>ScaleTransition(scale:a,child:child),
-         child:Text(s,key:ValueKey(s),style:TextStyle(fontSize:s.length>4?17:25,fontWeight:FontWeight.w900,color:fixed?Colors.white:ink))))));
+         child:Text(tr(s),key:ValueKey(s),style:TextStyle(fontSize:s.length>4?17:25,fontWeight:FontWeight.w900,color:fixed?Colors.white:ink))))));
  }
  Widget grid(int n,int cols,Widget Function(int) make)=>Column(children:[
    for(int row=0;row*cols<n;row++) Padding(padding:const EdgeInsets.only(bottom:8),child:group([
