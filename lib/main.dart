@@ -100,7 +100,7 @@ class _Home extends State<Home>{
  }
  Widget pad(void Function(String) submit)=>Column(children:[
    label(entry.isEmpty?'_':entry,30),
-   for(final row in ['123','456','⌫0✓']) Padding(padding:const EdgeInsets.only(top:5),child:group([
+   for(final row in ['123','456','789','⌫0✓']) Padding(padding:const EdgeInsets.only(top:5),child:group([
      for(final k in row.split('')) SizedBox(width:76,child:btn(k,(){
        if(busy||showCode)return;
        effect('click');

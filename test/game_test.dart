@@ -47,6 +47,7 @@ void main(){
    final levels=t.widget<Game>(find.byType(Game)).levels;
    Future<void> press(String s)async{
      final hit=find.widgetWithText(FilledButton,s);
+     expect(hit,findsOneWidget,reason:'Нет кнопки $s');
      await t.ensureVisible(hit);
      await t.tap(hit);
      await t.pump();
