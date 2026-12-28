@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+tmp=$(mktemp -d)
+flutter create --no-pub --platforms android --org org.bip "$tmp/doors99"
+test ! -d android
+cp -R "$tmp/doors99/android" .
+cd android/app
+sed -i -E 's/minSdk = .*/minSdk = 24/;s/targetSdk = .*/targetSdk = 35/' build.gradle.kts
+sed -i 's/android:label="doors99"/android:label="99 дверей"/;s/<activity$/<activity android:screenOrientation="portrait"/' src/main/AndroidManifest.xml
+rm -f src/{profile,debug}/AndroidManifest.xml
+grep -q portrait src/main/AndroidManifest.xml
+grep -q 'targetSdk = 35' build.gradle.kts

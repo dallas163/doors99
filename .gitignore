@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+android/
+*.jks
+*.keystore
+__pycache__/
+.flutter*
+.idea/
+.codex/
