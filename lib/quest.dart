@@ -179,7 +179,7 @@ class _Quest extends State<Quest>{
          TweenAnimationBuilder<double>(tween:Tween(end:(weight-int.parse(goal)).clamp(-8,8)/35),duration:const Duration(milliseconds:310),
            builder:(c,x,v)=>Transform.rotate(angle:-x,child:v),
            child:Container(width:218,padding:const EdgeInsets.symmetric(vertical:6),decoration:BoxDecoration(border:Border(bottom:BorderSide(width:5,color:ink))),
-             child:Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[label('$weight кг'),label('$goal кг')]))),
+             child:Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Flexible(child:FittedBox(fit:BoxFit.scaleDown,child:label('$weight кг',19))),const SizedBox(width:12),Flexible(child:FittedBox(fit:BoxFit.scaleDown,child:label('$goal кг',19)))]))),
          label('▲',20),grid(cells.length,3,(i)=>keyTile(i,cells[i],on:marked.contains(i)))]);
      case 'line':
      case 'program':
