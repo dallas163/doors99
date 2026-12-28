@@ -60,13 +60,12 @@ extension Adventure on _Home {
        fit:BoxFit.contain,child:Column(mainAxisSize:MainAxisSize.min,children:[
          Row(mainAxisSize:MainAxisSize.min,children:[
            for(int i=0;i<2;i++)...[
-             Transform.rotate(angle:phase+i*pi/4,child:Icon(Icons.auto_awesome,size:32+5*cos(phase+i),color:mint)),
+             Transform.rotate(angle:phase+i*pi/4,child:Transform.scale(scale:1+.15*cos(phase+i),child:const Icon(Icons.auto_awesome,size:32,color:mint))),
              if(i==0)crest(' 99 комнат ',45)
            ]]),
-         ShaderMask(blendMode:BlendMode.srcATop,shaderCallback:(r)=>LinearGradient(
-           colors:const [gold,Colors.white,gold],stops:const [0,.5,1],
-           begin:Alignment(1.7*sin(phase)-.55,0),end:Alignment(1.7*sin(phase)+.55,.18)).createShader(r),
-           child:const Text('Артёма',style:TextStyle(height:1.04,fontSize:61,fontWeight:FontWeight.w900))),
+         Transform.scale(scale:1+.028*sin(phase),child:Text('Артёма',style:TextStyle(
+           color:Color.lerp(gold,Colors.white,.5+.5*sin(phase)),height:1.04,fontSize:61,fontWeight:FontWeight.w900,
+           shadows:const [Shadow(color:Color(0xff994014),offset:Offset(0,3)),Shadow(color:magicNight,blurRadius:6,offset:Offset(0,5))]))),
          const SizedBox(height:6),
          Container(width:240,height:3,decoration:const BoxDecoration(gradient:LinearGradient(colors:[Colors.transparent,gold,Colors.white,gold,Colors.transparent])))
        ])));

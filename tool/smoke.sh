@@ -24,13 +24,15 @@ grep -F 'Active default network: none' /tmp/net.txt
 adb unroot
 adb wait-for-device
 grep -F "Active default network: none" <(adb shell dumpsys connectivity)
+adb shell wm size 720x1280
+adb shell wm density 320
 adb install doors99.apk
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
 launch(){
-  adb shell am start -W -n "$app/org.bip.doors99.MainActivity" || adb shell monkey -p "$app" 1
+  timeout 35s adb shell am start -W -n "$app/org.bip.doors99.MainActivity" || timeout 20s adb shell monkey -p "$app" 1
   sleep 3
-  adb shell pidof "$app" || { adb logcat -d -t 200; exit 1; }
+  timeout 10s adb shell pidof "$app" || { timeout 10s adb logcat -d -t 200; exit 1; }
 }
 tap(){
   for i in {1..8}; do
