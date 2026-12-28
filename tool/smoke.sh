@@ -2,6 +2,7 @@
 set -exuo pipefail
 app=org.bip.doors99.fairytale
 adb shell settings put global airplane_mode_on 1
+adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true || true
 adb emu gsm data off
 for i in {1..8}; do
   adb shell svc wifi disable || true
@@ -22,7 +23,8 @@ launch(){
 }
 tap(){
   for i in {1..8}; do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null || sleep 1
+    adb shell rm -f /sdcard/ui.xml
+    timeout 18s adb shell uiautomator dump /sdcard/ui.xml >/dev/null || sleep 1
     adb shell test -f /sdcard/ui.xml || continue
     adb exec-out cat /sdcard/ui.xml > /tmp/doors-ui.xml
     if xy=$(python3 - "$1" <<'PY'
