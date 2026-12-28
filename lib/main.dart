@@ -230,16 +230,16 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
          group([btn('‹',region>0?()=>setState(()=>region--):null),SizedBox(width:170,child:label(worlds[region],20,Colors.white)),btn('›',region<8?()=>setState(()=>region++):null)]),
          btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next))),
          label('Мир ${region+1} из 9',16,mint),
-         AnimatedBuilder(animation:clock,builder:(context,child)=>LayoutBuilder(builder:(context,bounds){
+         LayoutBuilder(builder:(context,bounds){
            final size=Size(bounds.maxWidth,449);
-           final time=clock.value;
+           final scores=List.generate(11,(j)=>stars(region*11+j));
            return SizedBox.fromSize(size:size,child:Stack(children:[
-             Positioned.fill(child:CustomPaint(painter:RouteScene(region,time,List.generate(11,(j)=>stars(region*11+j)),available))),
-             for(int j=0;j<11;j++)Positioned.fromRect(rect:Rect.fromCenter(center:node(size,j,time),width:min(78.0,size.width*.26),height:85),
+             Positioned.fill(child:ExcludeSemantics(child:RepaintBoundary(child:AnimatedBuilder(animation:clock,builder:(context,child)=>CustomPaint(painter:RouteScene(region,clock.value,scores,available)))))),
+             for(int j=0;j<11;j++)Positioned.fromRect(rect:Rect.fromCenter(center:node(size,j,0),width:min(78.0,size.width*.26),height:85),
                child:Semantics(container:true,button:true,label:'Комната ${region*11+j+1}',enabled:j<=available,
                  child:GestureDetector(behavior:HitTestBehavior.opaque,onTap:j<=available?()=>play(region*11+j):null)))
            ]));
-         })),
+         }),
        ];
      default:return [door(),label('99 дверей',44,Colors.white),bip(0,104),label('Я Бип! Найдём все ключи?',22,Colors.white),btn('Играть',()=>go('map'))];
    }
