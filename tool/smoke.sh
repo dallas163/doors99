@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
 set -exuo pipefail
 app=org.bip.doors99.fairytale
+# Only the disposable API 26 Google APIs emulator uses these commands.
+adb root
+adb wait-for-device
 adb shell settings put global airplane_mode_on 1
 adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true || true
 adb emu gsm data off
 for i in {1..8}; do
   adb shell svc wifi disable || true
   adb shell svc data disable || true
+  if [ "$i" = 2 ] || [ "$i" = 5 ]; then
+    adb shell ip link show
+    adb shell 'for path in /sys/class/net/eth* /sys/class/net/wlan* /sys/class/net/rmnet* /sys/class/net/radio*; do if [ -e "$path" ]; then ip link set dev "${path##*/}" down; fi; done' || true
+    adb shell dumpsys connectivity | grep -E 'NetworkAgentInfo|Active default network' | head -15 || true
+  fi
   sleep 3
   adb shell dumpsys connectivity > /tmp/net.txt
   if grep -Fq 'Active default network: none' /tmp/net.txt; then break; fi
   grep -i 'Active default network' /tmp/net.txt || head -25 /tmp/net.txt
 done
 grep -F 'Active default network: none' /tmp/net.txt
+adb unroot
+adb wait-for-device
+grep -F "Active default network: none" <(adb shell dumpsys connectivity)
 adb install doors99.apk
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
@@ -57,3 +68,6 @@ sleep 5
 tap Играть
 tap 'Продолжить • 2'
 tap 'Дверь 2'
+
+adb shell dumpsys connectivity > /tmp/net.txt
+grep -F "Active default network: none" /tmp/net.txt
