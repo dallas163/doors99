@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -exuo pipefail
-app=org.bip.doors99
+app=org.bip.doors99.islands
 adb shell settings put global airplane_mode_on 1
 adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true || adb emu gsm data off
 adb shell svc wifi disable || echo "Проверка состояния сети ниже"
@@ -13,7 +13,7 @@ adb install doors99.apk
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
 launch(){
-  adb shell am start -W -n "$app/.MainActivity" || adb shell monkey -p "$app" 1
+  adb shell am start -W -n "$app/org.bip.doors99.MainActivity" || adb shell monkey -p "$app" 1
   sleep 3
   adb shell pidof "$app" || { adb logcat -d -t 200; exit 1; }
 }

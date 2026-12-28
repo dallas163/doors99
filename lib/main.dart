@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+part 'scene.dart';
+
 typedef Level = Map<String,dynamic>;
 const worlds=['Прихожая','Кухня','Библиотека','Лаборатория','Замок','Джунгли','Подводный мир','Космос','Башня роботов'];
 const icons=['🪴','🍰','📚','🧪','🏰','🌴','🐠','🪐','⚙️'];
@@ -44,7 +46,21 @@ class Home extends StatefulWidget{
  @override
  State<Home> createState()=>_Home();
 }
-class _Home extends State<Home>{
+class _Home extends State<Home> with SingleTickerProviderStateMixin{
+ late final AnimationController clock;
+ int region=0;
+ bool get music=>store.getBool('music')??true;
+ @override
+ void initState(){
+   super.initState();
+   clock=AnimationController(vsync:this,duration:const Duration(seconds:6))..repeat();
+   soundtrack();
+ }
+ Future<void> soundtrack()async{
+   try{await const MethodChannel('bip').invokeMethod<void>('music',music);}
+   on MissingPluginException{return;}
+   on PlatformException{return;}
+ }
  final stickers='🦕 🦖 🦎 🥚 🌋 🐊 🐉 🐲 🚀 🌙 🌍 ⭐ ☄️ 🛸 🛰️ 🌞 🤖 ⚙️ 🔧 🔋 💡 📡 🧲 🔩 🐶 🐱 🐯 🐸 🐰 🐵 🐻 🐼 🐨'.split(' ');
  List<String> order=[];
  String page='start',entry='',note='';
@@ -57,14 +73,19 @@ class _Home extends State<Home>{
  int stars(int i)=>store.getInt('room$i')??0;
  int get total=>List.generate(widget.levels.length,stars).fold<int>(0,(a,b)=>a+b);
  @override
- void dispose(){timer?.cancel();super.dispose();}
+ void dispose(){clock.dispose();timer?.cancel();super.dispose();}
  void go(String dest){
    timer?.cancel();
+   if(dest=='map'){
+     final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
+     region=page=='start'?(next<0?8:next~/11):page=='win'?min(world+1,8):world;
+   }
    setState((){page=dest;entry=note='';errors=hints=0;busy=false;showCode=false;});
  }
  void play(int i){
    index=i;
    go('room');
+   effect('click');
    order=List<String>.from(q['options']??[]);
    if(q['type']=='memory') reveal();
  }
@@ -76,11 +97,12 @@ class _Home extends State<Home>{
  Future<void> check(String value,{bool solved=false})async{
    if(busy||page!='room'||showCode)return;
    if(value!=q['answer']&&!solved){
+     effect('retry');
      setState((){errors++;entry='';note='Почти! Попробуй ещё. '+q['hints'][1];});
      return;
    }
    timer?.cancel();
-   setState((){busy=true;award=solved?1:score(errors,hints);note='Молодец!';});
+   setState((){busy=true;award=solved?1:score(errors,hints);note=['Отлично!','Вот это смекалка!','Точно! Дай пять!'][index%3];});
    effect("click");
    Future<void>.delayed(const Duration(milliseconds:180),()=>effect("door"));
    Future<void>.delayed(const Duration(milliseconds:720),()=>effect("success"));
@@ -143,20 +165,16 @@ class _Home extends State<Home>{
      on PlatformException{return;}
    }
  }
+ Widget bip(int mood,double width)=>TweenAnimationBuilder<double>(
+   key:ValueKey('$mood-$errors-$hints-$index'),duration:const Duration(milliseconds:520),
+   curve:Curves.easeOutBack,tween:Tween(begin:0.1,end:1.0),builder:(context,v,child)=>Transform.scale(scale:v,child:child),
+   child:AnimatedBuilder(animation:clock,builder:(context,child)=>CustomPaint(size:Size.square(width),painter:Bip(clock.value,mood))));
  Widget door()=>TweenAnimationBuilder<double>(
    key:ValueKey(index),duration:const Duration(milliseconds:1350),
    tween:Tween(begin:0.0,end:busy?1.0:0.0),
-   builder:(context,t,child)=>SizedBox(height:144,width:330,child:Stack(alignment:Alignment.center,children:[
-     Positioned(bottom:0,left:0,right:0,child:Container(height:24,decoration:BoxDecoration(color:const Color(0xffbf7446),borderRadius:BorderRadius.circular(13)))),
-     Positioned(left:18,bottom:13,child:label(icons[world],45)),
-     Positioned(right:18,bottom:13,child:label(icons[world],45)),
-     Container(width:106,height:136,alignment:Alignment.center,decoration:BoxDecoration(color:mint,borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white,width:6)),
-       child:label('★'*award,24)),
-     Transform(alignment:Alignment.centerLeft,transform:Matrix4.identity()..setEntry(3,2,.002)..rotateY(-1.54*Curves.easeInOut.transform(t)),
-       child:Container(width:94,height:124,decoration:BoxDecoration(color:const Color(0xffef6749),borderRadius:BorderRadius.circular(18),border:Border.all(color:gold,width:4)),
-         child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[label('${index+1}',34,Colors.white),label('🔒',27)]))),
-     if(busy)for(int i=0;i<26;i++)Positioned(left:(i*53%300)*1.0,top:((t+i/26)%1)*130,
-       child:Transform.rotate(angle:i+t*7,child:Container(width:7,height:12,color:[gold,mint,Colors.pinkAccent,Colors.white][i%4])))
+   builder:(context,t,child)=>SizedBox(height:182,width:380,child:Stack(children:[
+     Positioned.fill(child:AnimatedBuilder(animation:clock,builder:(context,child)=>CustomPaint(painter:Portal(clock.value,Curves.easeInOut.transform(t),world,page=='start'?99:index+1,award)))),
+     if(page=='room')Positioned(left:4,bottom:0,child:bip(busy?3:note.startsWith('Почти')?2:note.isNotEmpty||showCode?1:0,83))
    ])));
  List<Widget> room()=>[
    group([btn('‹ Карта',()=>go('map'),Colors.white,18),label('Дверь ${index+1}',26,Colors.white)]),
@@ -164,13 +182,13 @@ class _Home extends State<Home>{
    TweenAnimationBuilder<double>(key:ValueKey(errors),duration:const Duration(milliseconds:350),
      tween:Tween(begin:0.0,end:1.0),builder:(context,t,child)=>Transform.translate(offset:Offset(errors==0?0:sin(t*pi*6)*8*(1-t),0),child:child),
      child:Card(color:Colors.white,child:Padding(padding:const EdgeInsets.all(14),child:Column(children:[
-     label(q['prompt'],29),
+     label(q['prompt'],28),
      const SizedBox(height:12),answers(),
      if(q['type']=='memory'&&!showCode)btn('Ещё раз',reveal,mint),
    ])))),
-   label('🤖 ${note.isEmpty?"Бип рядом!":note}',19,Colors.white),
+   label(note.isEmpty?'Бип рядом!':note,19,Colors.white),
    group([
-     btn('Подсказка ${3-hints}',hints>=3?null:()=>setState(()=>note=q['hints'][hints++]),mint,18),
+     btn('Подсказка ${3-hints}',hints>=3?null:(){if(hints<3){effect('hint');setState(()=>note=q['hints'][hints++]);}},mint,18),
      if(errors>=3)btn('Показать решение',()=>setState(()=>page='solution'),Colors.white,18)
    ])
  ];
@@ -181,20 +199,23 @@ class _Home extends State<Home>{
        label(note,20,Colors.white),btn('Карта',()=>go('map'))];
      case 'settings':return [label('Настройки',30,Colors.white),
        btn(sound?'Звук включён':'Звук выключен',(){setState((){store.setBool('sound',!sound);});},mint),
+       btn(music?'Музыка включена':'Музыка выключена',(){setState((){store.setBool('music',!music);});soundtrack();},Colors.white),
        btn('Сбросить прогресс',()=>go('reset')),btn('Карта',()=>go('map'))];
      case 'reset':return [label('Стереть все звёзды и наклейки?',28,Colors.white),
        btn('Отмена',()=>go('settings'),mint),btn('Да, стереть',()async{
          if(busy)return;
          setState(()=>busy=true);
-         final keep=sound;
+         final keep=sound,keepMusic=music;
          await store.clear();
          await store.setBool('sound',keep);
+         await store.setBool('music',keepMusic);
+         index=0;
          if(mounted)go('map');
        })];
      case 'room':return room();
-     case 'solution':return [label('🤖 Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
+     case 'solution':return [bip(1,112),label('Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
        btn('Понятно! +1 ⭐',(){page='room';check('',solved:true);})];
-     case 'win':return [label('🏆',84),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
+     case 'win':return [bip(3,126),label('🏆',84),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
      case 'sticker':return [label('Новая наклейка!',29,Colors.white),label(stickers[total~/9-1],96),btn('Дальше',advance)];
      case 'album':return [btn('‹ Карта',()=>go('map')),label('Альбом • ${total~/9} из 33',26,Colors.white),
        for(int j=0;j<4;j++)...[
@@ -203,16 +224,24 @@ class _Home extends State<Home>{
        ]];
      case 'map':
        final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
-       return [label('Карта • $total ⭐',28,Colors.white),
-         group([btn('Альбом',()=>go('album'),mint),btn('⚙',()=>go('gate'),Colors.white)]),
+       final available=(next<0?99:next)-region*11;
+       return [
+         group([btn('Альбом',()=>go('album'),mint,17),label('$total ⭐',23,Colors.white),btn('⚙',()=>go('gate'),Colors.white)]),
+         group([btn('‹',region>0?()=>setState(()=>region--):null),SizedBox(width:170,child:label(worlds[region],20,Colors.white)),btn('›',region<8?()=>setState(()=>region++):null)]),
          btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next))),
-         for(int j=0;j<9;j++)...[
-           label('${icons[j]}  ${worlds[j]}',25,Colors.white),
-           group([for(int i=j*11;i<j*11+11;i++)
-             SizedBox(width:72,child:btn(stars(i)>0?'${i+1}\n${"★"*stars(i)}':i==0||stars(i-1)>0?'🚪 ${i+1}':'🔒 ${i+1}',
-               i==0||stars(i-1)>0?()=>play(i):null,stars(i)>0?mint:gold,17))])
-         ]];
-     default:return [label('🤖',86),label('99 дверей',44,Colors.white),label('Я Бип! Найдём все ключи?',22,Colors.white),btn('Играть',()=>go('map'))];
+         label('Мир ${region+1} из 9',16,mint),
+         AnimatedBuilder(animation:clock,builder:(context,child)=>LayoutBuilder(builder:(context,bounds){
+           final size=Size(bounds.maxWidth,449);
+           final time=clock.value;
+           return SizedBox.fromSize(size:size,child:Stack(children:[
+             Positioned.fill(child:CustomPaint(painter:RouteScene(region,time,List.generate(11,(j)=>stars(region*11+j)),available))),
+             for(int j=0;j<11;j++)Positioned.fromRect(rect:Rect.fromCenter(center:node(size,j,time),width:min(78.0,size.width*.26),height:85),
+               child:Semantics(container:true,button:true,label:'Комната ${region*11+j+1}',enabled:j<=available,
+                 child:GestureDetector(behavior:HitTestBehavior.opaque,onTap:j<=available?()=>play(region*11+j):null)))
+           ]));
+         })),
+       ];
+     default:return [door(),label('99 дверей',44,Colors.white),bip(0,104),label('Я Бип! Найдём все ключи?',22,Colors.white),btn('Играть',()=>go('map'))];
    }
  }
  @override

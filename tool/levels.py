@@ -1,3 +1,4 @@
+from logic import remix
 import random,json,re,sys
 from pathlib import Path
 path=Path('assets/levels/levels.json')
@@ -94,7 +95,7 @@ def generate(worlds=9, seed=99163):
                 add('two',f'Было {a} наборов по 6 деталей. Бип взял 4 детали. Сколько осталось?',a*6-4,'Сначала найди, сколько было.',f'{a} × 6 = {a*6}. Вычти 4, останется {a*6-4}.')
             add('bracket','(18 − 9) × 8 = ?',72,'Начни с разности.','18 − 9 = 9. Затем 9 × 8 = 72.')
             add('rebus','⭐ + ⭐ + 5 = 23\n⭐ = ?',9,'Вычти пять, потом раздели поровну.','23 − 5 = 18. Затем 18 : 2 = 9.',mode='keypad')
-    return levels
+    return remix(levels,seed)
 def validate(rows):
     expected=generate()
     assert len(rows)==len(expected)==99
@@ -111,8 +112,8 @@ def validate(rows):
                 assert sorted(map(int,o))==list(map(int,a.split()))
             else: assert o.count(a)==1
         else: assert a.isdigit() and len(a)<=4 and q['input']=='keypad'
-        if q['world']<=2 and a.isdigit(): assert 0<=int(a)<=20
-        if q['world']<=4 and a.isdigit(): assert int(a)<=100
+        if q['world']<=2 and a.isdigit() and q["type"]!="mirror": assert 0<=int(a)<=20
+        if q['world']<=4 and a.isdigit() and q["type"]!="mirror": assert int(a)<=100
     print('Проверено 99 комнат')
 if __name__=='__main__':
     if '--check' in sys.argv:validate(json.loads(path.read_text()))

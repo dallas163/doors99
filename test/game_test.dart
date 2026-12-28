@@ -12,7 +12,7 @@ void main(){
    final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
    await t.pumpWidget(Game(levels,p));
    for(final name in ['Играть','Продолжить • 1']){
-     await t.tap(find.text(name));await t.pumpAndSettle();
+     await t.tap(find.text(name));await t.pump();await t.pump(const Duration(milliseconds:600));
    }
    return p;
  }
@@ -22,23 +22,41 @@ void main(){
  testWidgets('Двойное нажатие',(t)async{
    final p=await start(t);
    await t.tap(find.text('8'));await t.tap(find.text('8'));
-   await t.pump();await t.pump(const Duration(seconds:2));await t.pumpAndSettle();
+   await t.pump();await t.pump(const Duration(seconds:2));await t.pump();await t.pump(const Duration(milliseconds:600));
    expect(p.getInt('room0'),3);expect(find.text('Дверь 2'),findsOneWidget);
  });
  testWidgets('Подсказка',(t)async{
    await start(t);
    await t.ensureVisible(find.text('Подсказка 3'));
-   await t.tap(find.text('Подсказка 3'));await t.pumpAndSettle();
+   await t.tap(find.text('Подсказка 3'));await t.pump();await t.pump(const Duration(milliseconds:600));
    expect(find.text('Подсказка 2'),findsOneWidget);
  });
  testWidgets('Разбор',(t)async{
    final p=await start(t);
-   for(int i=0;i<3;i++){await t.tap(find.text('4'));await t.pumpAndSettle();}
+   for(int i=0;i<3;i++){await t.tap(find.text('4'));await t.pump();await t.pump(const Duration(milliseconds:600));}
    final solve=find.text('Показать решение');
-   await t.ensureVisible(solve);await t.tap(solve);await t.pumpAndSettle();
+   await t.ensureVisible(solve);await t.tap(solve);await t.pump();await t.pump(const Duration(milliseconds:600));
    await t.tap(find.text('Понятно! +1 ⭐'));await t.pump();
-   await t.pump(const Duration(seconds:2));await t.pumpAndSettle();
+   await t.pump(const Duration(seconds:2));await t.pump();await t.pump(const Duration(milliseconds:600));
    expect(p.getInt('room0'),1);
+ });
+ testWidgets('Путь по островам и закрытые двери',(t)async{
+   await t.binding.setSurfaceSize(const Size(390,900));
+   addTearDown(()=>t.binding.setSurfaceSize(null));
+   await start(t);
+   await t.tap(find.text('‹ Карта'));
+   await t.pump();
+   await t.tap(find.text('›'));
+   await t.pump(const Duration(milliseconds:500));
+   expect(find.text('Кухня'),findsOneWidget);
+   await t.tap(find.bySemanticsLabel('Комната 12'));
+   await t.pump();
+   expect(find.text('Кухня'),findsOneWidget);
+   await t.tap(find.text('‹'));
+   await t.pump(const Duration(milliseconds:650));
+   await t.tap(find.bySemanticsLabel('Комната 1'));
+   await t.pump();
+   expect(find.text('Дверь 1'),findsOneWidget);
  });
  testWidgets('Прохождение всех дверей без подсказок',(t)async{
    await t.binding.setSurfaceSize(const Size(390,980));
@@ -80,7 +98,7 @@ void main(){
        await press(a);
      }
      await t.pump(const Duration(seconds:2));
-     await t.pumpAndSettle();
+     await t.pump();await t.pump(const Duration(milliseconds:600));
      expect(p.getInt('room${n-1}'),3,reason:'Дверь $n');
      if(n%3==0)await press('Дальше');
      if(n%11==0&&n<99){

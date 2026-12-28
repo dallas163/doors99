@@ -47,3 +47,32 @@ class Levels(unittest.TestCase):
                 self.assertEqual(a,'=' if x==y else '<' if x<y else '>')
             elif t=='extra':self.assertEqual(set(q['options'])-set('🍎🍐🍌'),{a})
             elif t=='memory':self.assertIn(len(a),[3,4])
+    def test_logic(self):
+        for seed in [99163,32,987]:
+            data=generate(seed=seed)
+            for q in data:
+                t,p,a,o=q['type'],q['prompt'],q['answer'],q['options']
+                lines=p.splitlines()
+                if t=='turn':
+                    compass='↑→↓←'
+                    start=next(symbol for symbol in p if symbol in compass)
+                    self.assertEqual(a,compass[(compass.index(start)+p.count('вправо')-p.count('влево'))%4])
+                if t=='race':
+                    side=1 if 'первый' in p else 0
+                    self.assertEqual(set(o)-{l.split(' → ')[side] for l in lines[1:]},{a})
+                if t=='grid':
+                    row=next(l for l in lines[1:] if '?' in l)
+                    self.assertEqual(set(lines[0].split('Набор ')[1].split('.')[0])-set(row),{a})
+                if t=='mirror':
+                    v=re.search('[0-9]+',p)[0][::-1]
+                    self.assertEqual(a,v[1::-1]+v[2:] if 'поменяй' in p else v)
+                if t=='boxes':
+                    def truth(x):
+                        return sum((x in l) != ('не' in l.lower()) for l in lines[1:])
+                    self.assertEqual([x for x in o if truth(x)==(3 if len(lines)==4 else 1)],[a])
+                if t=='repeat':
+                    left,right=lines[1].split()
+                    self.assertEqual(left.replace('?',a),right)
+                if t=='calendar':
+                    days='Пн Вт Ср Чт Пт Сб Вс'.split()
+                    self.assertEqual(a,days[(days.index(p.split()[1][:-1])+int(re.search('[0-9]',p)[0]))%7])
