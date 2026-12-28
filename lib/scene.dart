@@ -92,37 +92,3 @@ class RouteScene extends CustomPainter{
  @override
  bool shouldRepaint(RouteScene old)=>true;
 }
-
-class Bip extends CustomPainter{
- final double t;
- final int mood;
- Bip(this.t,this.mood);
- @override
- void paint(Canvas c,Size s){
-   c.translate(s.width/2,s.height/2+3*sin(t*pi*4));
-   c.scale(s.width/100);
-   c.rotate(.08*sin(t*2*pi)+(mood==2?-.22:0));
-   void pill(double x,double y,double width,double height,Color col){
-     final r=Rect.fromCenter(center:Offset(x,y),width:width,height:height);
-     c.drawRRect(RRect.fromRectAndRadius(r,Radius.circular(height*.45)),Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[shade(col,.25),col,shade(col,-.22)]).createShader(r));
-   }
-   pill(0,-32,5,20,Colors.white);
-   pill(0,-41,13,13,gold);
-   pill(0,27,42,30,Colors.white);
-   pill(0,29,16,10,mint);
-   for(final k in [-1.0,1.0]){
-     pill(k*39,-2,18,28,gold);
-     pill(k*32,26+(mood==3?-13:3*sin(t*4*pi+k)),14,19,Colors.white);
-   }
-   pill(0,-3,79,58,Colors.white);
-   pill(0,-2,67,43,ink);
-   final paint=Paint()..style=PaintingStyle.stroke..strokeWidth=4..strokeCap=StrokeCap.round..color=mint;
-   for(final k in [-1.0,1.0]){
-     if(mood==3){c.drawArc(Rect.fromCenter(center:Offset(k*15,-2),width:15,height:14),pi,pi,false,paint);}
-     else{pill(k*15,-5+(mood==2?3*k:0),8,t>.97?3:mood==1?18:13,mint);}
-   }
-   if(mood==1){pill(0,10,8,8,gold);}else{c.drawArc(const Rect.fromLTWH(-7,4,14,9),0,pi,false,paint..strokeWidth=2.7);}
- }
- @override
- bool shouldRepaint(Bip old)=>true;
-}

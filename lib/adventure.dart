@@ -7,12 +7,9 @@ class Atmosphere extends CustomPainter {
  @override
  void paint(Canvas c,Size s){
    final a=t*2*pi, col=tint(w);
-   final rect=Offset.zero&s;
-   c.drawRect(rect,Paint()..shader=LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
-     colors:[shade(col,-.46),const Color(0xff352878),const Color(0xff141841)]).createShader(rect));
    for(int i=0;i<3;i++){
      final x=s.width*(.45+.53*sin(a+i*2)),y=s.height*(.5+.4*cos(a+i*2));
-     c.drawCircle(Offset(x,y),220,Paint()..shader=RadialGradient(colors:[col.withAlpha(96),col.withAlpha(0)])
+     c.drawCircle(Offset(x,y),220,Paint()..shader=RadialGradient(colors:[col.withAlpha(36),col.withAlpha(0)])
         .createShader(Rect.fromCircle(center:Offset(x,y),radius:220)));
    }
    for(int j=0;j<3;j++){
@@ -21,7 +18,7 @@ class Atmosphere extends CustomPainter {
        path.lineTo(x,s.height*(.78+j*.07)+28*sin(x*.013+a+j*1.7));
      }
      path.lineTo(s.width,s.height);
-     c.drawPath(path,Paint()..color=col.withAlpha(32+j*12));
+     c.drawPath(path,Paint()..color=col.withAlpha(10+j*4));
    }
    for(int i=0;i<49;i++){
      final p=Offset((i*71.37)%s.width+sin(a+i)*14,(s.height+90)*((i*.317-t*(1+i%2))%1)-45);
@@ -60,20 +57,24 @@ extension Adventure on _Home {
    duration:const Duration(seconds:5),tween:Tween(begin:0.0,end:1.0),
    onEnd:(){if(mounted&&page=='intro')go('start');},
    builder:(c,x,v)=>Column(children:[
-     halo(bip(3,132),206),
-     const SizedBox(height:24),
-     label('Игра для Першина Артёма от папы',32,Colors.white),
-     const SizedBox(height:32),
-     ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(
-       value:x,minHeight:15,backgroundColor:Colors.white24,color:mint)),
-     const SizedBox(height:12),label('Загружаем приключение  ${(100*x).floor()}%',17,Colors.white)
+     crest('99 комнат',44),crest('Артёма',50),
+     SizedBox(height:MediaQuery.sizeOf(c).height*.18),
+     bip(6,122),
+     Container(decoration:enamel(),padding:const EdgeInsets.all(18),child:Column(children:[
+       label('Игра для Першина Артёма от папы',26,Colors.white),
+       const SizedBox(height:18),
+       ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(
+         value:x,minHeight:15,backgroundColor:Colors.white24,color:gold)),
+       const SizedBox(height:12),label('Загружаем приключение  ${(100*x).floor()}%',17,mint)
+     ]))
    ]));
  List<Widget> lobby(){
    final done=widget.levels.where((e)=>stars(e['id']-1)>0).length;
    return [
-     label('99 комнат',44,Colors.white),label('Артёма',46,gold),
-     halo(bip(3,132),188),
-     Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:ink.withAlpha(195),border:Border.all(color:Colors.white30),borderRadius:BorderRadius.circular(26)),
+     crest('99 комнат',46),crest('Артёма',52),
+     SizedBox(height:MediaQuery.sizeOf(context).height*.16),
+     bip(0,125),
+     Container(padding:const EdgeInsets.all(15),decoration:enamel(),
        child:Column(children:[
          Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[label('Пройдено $done из 99',17,Colors.white),label('$total ★',19,gold)]),
          const SizedBox(height:10),ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:done/99,minHeight:9,color:mint,backgroundColor:Colors.white24)),
@@ -81,7 +82,7 @@ extension Adventure on _Home {
          SizedBox(width:double.infinity,child:btn('Играть',(){pulse();go('map');},gold,28)),
          if(done>0&&done<99)Padding(padding:const EdgeInsets.only(top:9),child:SizedBox(width:double.infinity,child:btn('Сразу в комнату ${done+1}',()=>play(done),mint,19))),
        ])),
-     group([btn('Наклейки',()=>go('album'),Colors.white,18),btn('Настройки',()=>go('gate'),mint,18)])
+     Row(children:[Expanded(child:btn('Наклейки',()=>go('album'),Colors.white,17)),const SizedBox(width:10),Expanded(child:btn('Настройки',()=>go('settings'),mint,17))])
    ];
  }
 }

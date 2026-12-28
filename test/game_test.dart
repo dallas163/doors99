@@ -22,6 +22,34 @@ void main(){
    }
    return p;
  }
+ testWidgets('Наклейка оживает, настройки открываются сразу, отмена сохраняет звёзды',(t)async{
+   await t.binding.setSurfaceSize(const Size(360,780));
+   addTearDown(()=>t.binding.setSurfaceSize(null));
+   SharedPreferences.setMockInitialValues({'room0':3,'room1':3,'room2':3});
+   final p=await SharedPreferences.getInstance();
+   final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
+   await t.pumpWidget(Game(levels,p));
+   await t.pump(const Duration(seconds:5));
+   await t.pump();
+   await t.pump(const Duration(milliseconds:600));
+   Future<void> tap(Finder item)async{
+     await t.ensureVisible(item);
+     await t.tap(item);
+     await t.pump();
+     await t.pump(const Duration(milliseconds:650));
+   }
+   await tap(find.text('Наклейки'));
+   await tap(find.byKey(const ValueKey('sticker0')));
+   expect(find.text('Динозаврик'),findsOneWidget);
+   await tap(find.byKey(const ValueKey('show0')));
+   await tap(find.text('В альбом'));
+   await tap(find.text('‹ Карта'));
+   await tap(find.text('⚙'));
+   expect(find.text('Звук включён'),findsOneWidget);
+   await tap(find.text('Сбросить прогресс'));
+   await tap(find.text('Отмена'));
+   expect(p.getInt('room0'),3);
+ });
  test('Оценка',(){
    expect(score(1,0),3);expect(score(3,1),2);expect(score(4,0),1);
  });

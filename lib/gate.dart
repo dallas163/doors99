@@ -4,21 +4,21 @@ Widget gateScene(int index,double progress,Animation<double> clock,int award){
  final world=index~/11,slot=index%11;
  final col=tint(world);
  final opening=Curves.easeInOutCubic.transform(progress);
- return ClipRRect(borderRadius:BorderRadius.circular(26),child:Stack(alignment:Alignment.center,children:[
-   Positioned.fill(child:AnimatedBuilder(animation:clock,builder:(c,v)=>CustomPaint(painter:GateLight(clock.value,opening,col)))),
-   if(progress>.2)Transform.scale(scale:opening,child:label('★'*award,38,gold)),
-   for(int side=0;side<2;side++)Transform.translate(offset:Offset((side*2-1)*opening*170,0),
-     child:SizedBox.square(dimension:182,child:ClipRect(clipper:GatePanel(side),child:Stack(children:[
-       Positioned(left:-(slot%3)*190.0-4,top:-(slot~/3)*190.0-4,width:570,height:760,
-         child:Image.asset('assets/gates/$world.webp',fit:BoxFit.fill,excludeFromSemantics:true,filterQuality:FilterQuality.medium))
-     ])))),
-   Positioned(right:8,top:9,child:Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),
-     decoration:BoxDecoration(color:ink,borderRadius:BorderRadius.circular(14),border:Border.all(color:col,width:2)),
-     child:label('${slot+1}/11',15,Colors.white))),
-   Positioned(right:17,bottom:15,child:AnimatedBuilder(animation:clock,builder:(c,v)=>Transform.translate(
-     offset:Offset(0,6*sin(clock.value*pi*4)),child:v),child:label(icons[world],31))),
-   if(progress>0)Positioned.fill(child:CustomPaint(painter:SparkBurst(progress)))
- ]));
+ return LayoutBuilder(builder:(context,b){
+   final w=b.maxWidth,h=b.maxHeight;
+   final tw=w*1.048,th=h*1.048;
+   return ClipRRect(borderRadius:BorderRadius.circular(22),child:Stack(alignment:Alignment.center,children:[
+     Positioned.fill(child:AnimatedBuilder(animation:clock,builder:(c,v)=>CustomPaint(painter:GateLight(clock.value,opening,col)))),
+     if(progress>.2)Transform.scale(scale:opening,child:label('★'*award,38,gold)),
+     for(int side=0;side<2;side++)Positioned.fill(child:Transform.translate(
+       offset:Offset((side*2-1)*opening*w*.51,0),
+       child:ClipRect(clipper:GatePanel(side),child:Stack(children:[
+         Positioned(left:-(slot%3)*tw-(tw-w)/2,top:-(slot~/3)*th-(th-h)/2,width:3*tw,height:4*th,
+           child:Image.asset('assets/gates/$world.webp',fit:BoxFit.fill,excludeFromSemantics:true,filterQuality:FilterQuality.medium))
+       ])))),
+     if(progress>0)Positioned.fill(child:CustomPaint(painter:SparkBurst(progress)))
+   ]));
+ });
 }
 
 class GatePanel extends CustomClipper<Rect>{
