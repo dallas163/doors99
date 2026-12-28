@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -exuo pipefail
-app=org.bip.doors99.magic
+app=org.bip.doors99.fairytale
 adb shell settings put global airplane_mode_on 1
 adb emu gsm data off
 for i in {1..8}; do

@@ -53,36 +53,63 @@ extension Adventure on _Home {
      ]))))),
    child
  ]));
- Widget splash()=>TweenAnimationBuilder<double>(
-   duration:const Duration(seconds:5),tween:Tween(begin:0.0,end:1.0),
-   onEnd:(){if(mounted&&page=='intro')go('start');},
-   builder:(c,x,v)=>Column(children:[
-     crest('99 комнат',44),crest('Артёма',50),
-     SizedBox(height:MediaQuery.sizeOf(c).height*.18),
-     bip(6,122),
-     Container(decoration:enamel(),padding:const EdgeInsets.all(18),child:Column(children:[
-       label('Игра для Першина Артёма от папы',26,Colors.white),
-       const SizedBox(height:18),
-       ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(
-         value:x,minHeight:15,backgroundColor:Colors.white24,color:gold)),
-       const SizedBox(height:12),label('Загружаем приключение  ${(100*x).floor()}%',17,mint)
-     ]))
-   ]));
- List<Widget> lobby(){
+ Widget title()=>Semantics(label:'99 комнат Артёма',child:ExcludeSemantics(
+   child:RepaintBoundary(child:AnimatedBuilder(animation:clock,builder:(c,v){
+     final phase=clock.value*4*pi;
+     return Transform.translate(offset:Offset(0,3*sin(phase)),child:FittedBox(
+       fit:BoxFit.contain,child:Column(mainAxisSize:MainAxisSize.min,children:[
+         Row(mainAxisSize:MainAxisSize.min,children:[
+           for(int i=0;i<2;i++)...[
+             Transform.rotate(angle:phase+i*pi/4,child:Icon(Icons.auto_awesome,size:32+5*cos(phase+i),color:mint)),
+             if(i==0)crest(' 99 комнат ',45)
+           ]]),
+         ShaderMask(blendMode:BlendMode.srcATop,shaderCallback:(r)=>LinearGradient(
+           colors:const [gold,Colors.white,gold],stops:const [0,.5,1],
+           begin:Alignment(1.7*sin(phase)-.55,0),end:Alignment(1.7*sin(phase)+.55,.18)).createShader(r),
+           child:const Text('Артёма',style:TextStyle(height:1.04,fontSize:61,fontWeight:FontWeight.w900))),
+         const SizedBox(height:6),
+         Container(width:240,height:3,decoration:const BoxDecoration(gradient:LinearGradient(colors:[Colors.transparent,gold,Colors.white,gold,Colors.transparent])))
+       ])));
+   }))));
+ Widget front(BoxConstraints b){
+   final intro=page=='intro';
    final done=widget.levels.where((e)=>stars(e['id']-1)>0).length;
-   return [
-     crest('99 комнат',46),crest('Артёма',52),
-     SizedBox(height:MediaQuery.sizeOf(context).height*.16),
-     bip(0,125),
-     Container(padding:const EdgeInsets.all(15),decoration:enamel(),
-       child:Column(children:[
-         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Flexible(child:FittedBox(fit:BoxFit.scaleDown,child:label('Пройдено $done из 99',17,Colors.white))),const SizedBox(width:8),label('$total ★',19,gold)]),
-         const SizedBox(height:10),ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:done/99,minHeight:9,color:mint,backgroundColor:Colors.white24)),
-         const SizedBox(height:17),
-         SizedBox(width:double.infinity,child:btn('Играть',(){pulse();go('map');},gold,28)),
-         if(done>0&&done<99)Padding(padding:const EdgeInsets.only(top:9),child:SizedBox(width:double.infinity,child:btn('Сразу в комнату ${done+1}',()=>play(done),mint,19))),
-       ])),
-     Row(children:[Expanded(child:btn('Наклейки',()=>go('album'),Colors.white,17)),const SizedBox(width:10),Expanded(child:btn('Настройки',()=>go('settings'),mint,17))])
-   ];
+   final width=min(410.0,b.maxWidth-24);
+   final small=b.maxHeight<650;
+   final panel=Container(width:width,padding:EdgeInsets.all(small?9:14),decoration:enamel(),
+     child:Column(mainAxisSize:MainAxisSize.min,children:[
+       Row(children:[Expanded(child:FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:label('Пройдено $done из 99',17,Colors.white))),
+         const SizedBox(width:8),label('$total ★',18,gold)]),
+       const SizedBox(height:8),
+       ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:done/99,minHeight:7,color:mint,backgroundColor:Colors.white24)),
+       const SizedBox(height:10),
+       SizedBox(width:double.infinity,child:btn('Играть',(){pulse();go('map');},gold,26)),
+       if(done>0&&done<99)Padding(padding:const EdgeInsets.only(top:7),child:SizedBox(width:double.infinity,child:btn('Сразу в комнату ${done+1}',()=>play(done),mint,17))),
+       const SizedBox(height:7),
+       Row(children:[Expanded(child:btn('Наклейки',()=>go('album'),Colors.white,16)),const SizedBox(width:7),Expanded(child:btn('Настройки',()=>go('settings'),mint,16))]),
+       const SizedBox(height:7),
+       SizedBox(width:double.infinity,child:btn('Хранители  •  $gems ♦',()=>go('pets'),const Color(0xffe6c6ff),18))
+     ]));
+   return SizedBox.expand(child:Column(children:[
+     SizedBox(height:b.maxHeight*.015),
+     SizedBox(width:width,height:min(140,b.maxHeight*.21),child:title()),
+     Expanded(child:Align(alignment:Alignment.bottomCenter,child:FittedBox(fit:BoxFit.scaleDown,
+       child:Row(mainAxisSize:MainAxisSize.min,children:[
+         bip(intro?6:0,small?90:133),
+         if(friend>=0)hover(clock,friend,figurine(6,friend,104))
+       ])))),
+     const SizedBox(height:6),
+     ConstrainedBox(constraints:BoxConstraints(maxHeight:b.maxHeight*.61),child:FittedBox(fit:BoxFit.scaleDown,
+       child:intro?TweenAnimationBuilder<double>(
+         duration:const Duration(seconds:5),tween:Tween(begin:0.0,end:1.0),
+         onEnd:(){if(mounted&&page=='intro')go('start');},
+         builder:(c,x,v)=>Container(width:width,decoration:enamel(),padding:const EdgeInsets.all(18),child:Column(mainAxisSize:MainAxisSize.min,children:[
+           label('Игра для Першина Артёма от папы',25,Colors.white),
+           const SizedBox(height:18),
+           ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:x,minHeight:15,backgroundColor:Colors.white24,color:gold)),
+           const SizedBox(height:12),label('Загружаем приключение  ${(100*x).floor()}%',17,mint)
+         ]))):panel)),
+     SizedBox(height:small?8:22)
+   ]));
  }
 }

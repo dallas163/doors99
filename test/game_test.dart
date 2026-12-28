@@ -50,6 +50,42 @@ void main(){
    await tap(find.text('Отмена'));
    expect(p.getInt('room0'),3);
  });
+ testWidgets('Кристалл даётся один раз, фонарь оставляет верный ответ',(t)async{
+   await t.binding.setSurfaceSize(const Size(360,780));
+   addTearDown(()=>t.binding.setSurfaceSize(null));
+   final p=await start(t);
+   Future<void> tap(Finder f)async{
+     await t.ensureVisible(f);
+     await t.tap(f);
+     await t.pump();
+     await t.pump(const Duration(milliseconds:500));
+   }
+   for(int n=0;n<2;n++){
+     await tap(find.byKey(const ValueKey('gem')));
+     final row=find.descendant(of:find.byType(RuneGame),matching:find.byType(AnimatedScale));
+     final pattern=t.widgetList<Text>(find.descendant(of:row,matching:find.byType(Text))).map((w)=>w.data!).toList();
+     expect(pattern.length,3);
+     for(final rune in pattern){await tap(find.widgetWithText(FilledButton,rune));}
+     await tap(find.text('К двери'));
+     expect(p.getBool('gem0'),isTrue);
+     expect(find.text('1/11'),findsOneWidget);
+   }
+   await tap(find.text('✦ Фонарь'));
+   expect(t.widget<FilledButton>(find.widgetWithText(FilledButton,'8')).onPressed,isNotNull);
+   expect(t.widget<FilledButton>(find.widgetWithText(FilledButton,'4')).onPressed,isNull);
+ });
+ testWidgets('Меню помещается без прокрутки даже с продолжением',(t)async{
+   await t.binding.setSurfaceSize(const Size(320,568));
+   addTearDown(()=>t.binding.setSurfaceSize(null));
+   SharedPreferences.setMockInitialValues({'room0':3});
+   final levels=(jsonDecode(File('assets/levels/levels.json').readAsStringSync()) as List).cast<Level>();
+   await t.pumpWidget(Game(levels,await SharedPreferences.getInstance()));
+   await t.pump(const Duration(seconds:5));await t.pump();await t.pump(const Duration(seconds:1));
+   expect(find.byType(SingleChildScrollView),findsNothing);
+   for(final name in ['Хранители  •  0 ♦','Играть','Сразу в комнату 2','Настройки']){
+     expect(find.text(name).hitTestable(),findsOneWidget);
+   }
+ });
  test('Оценка',(){
    expect(score(1,0),3);expect(score(3,1),2);expect(score(4,0),1);
  });

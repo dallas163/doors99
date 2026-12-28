@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 part 'scene.dart';
 part 'magic.dart';
+part 'guardians.dart';
 part 'quest.dart';
 part 'gate.dart';
 part 'adventure.dart';
@@ -65,6 +66,42 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    on MissingPluginException{return;}
    on PlatformException{return;}
  }
+ String? excluded;
+ final messageKey=GlobalKey();
+ void adopt(int w){
+   pulse();effect('success');
+   setState((){store.setInt('friend',friend==w?-1:w);});
+ }
+ void openRunes(){
+   if(busy||showCode)return;
+   final n=index,w=world;
+   pulse();effect('click');
+   showDialog<void>(context:context,barrierDismissible:false,builder:(ctx)=>RuneGame(n,found,
+     (){pulse();effect('click');},()async{
+       if(found){celebrate();return 'Узор засиял! Кристалл уже в твоей коллекции.';}
+       try{
+         if(!await store.setBool('gem$n',true))throw StateError('save');
+         final count=jewels(w);
+         if(count==3&&friend<0)await store.setInt('friend',w);
+         if(!mounted)return '';
+         celebrate();
+         if(count==3)return '${spirits[w]} просыпается! Выбирай друзей в меню «Хранители».';
+         if(count==6)return 'У хранителя появилось звёздное сияние!';
+         if(count==9)return 'Хранитель получил золотой орден!';
+         if(gems==1)return 'Твой первый кристалл! Фонарь уберёт один неверный вариант из четырёх.';
+         return 'Кристалл твой! В этом мире собрано $count из 11.';
+       }catch(_){return 'Не удалось сохранить кристалл. Попробуй ещё раз.';}
+     }));
+ }
+ void guide(){
+   if(hints>=3||busy)return;
+   pulse();effect('hint');
+   setState((){pose=0;note=q['hints'][hints++];});
+   WidgetsBinding.instance.addPostFrameCallback((_){
+     final target=messageKey.currentContext;
+     if(target!=null)Scrollable.ensureVisible(target,alignment:.68,duration:const Duration(milliseconds:260),curve:Curves.easeOut);
+   });
+ }
  int burst=0, selected=0, pose=0;
  void celebrate(){
    pulse(2);effect('success');
@@ -100,7 +137,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
      final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
      region=(page=='start'||page=='settings'||page=='album')?(next<0?8:next~/11):page=='win'?min(world+1,8):world;
    }
-   setState((){pose=0;page=dest;entry=note='';errors=hints=0;busy=false;showCode=false;});
+   setState((){pose=0;excluded=null;page=dest;entry=note='';errors=hints=0;busy=false;showCode=false;});
  }
  void play(int i){
    index=i;
@@ -120,7 +157,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    pose=0;
    if(value!=q['answer']&&!solved){
      pulse(1);effect('retry');
-     setState((){errors++;entry='';note='Почти! Попробуй ещё. '+q['hints'][1];});
+     setState((){errors++;entry='';note='Почти! Попробуй ещё. '+q['hints'][min(2,errors-1)];});
      return;
    }
    timer?.cancel();
@@ -242,7 +279,16 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
        btn('Проверить',()=>check(order.join(' ')))
      ]);
    }
-   return group([for(final o in opts)SizedBox(width:opts.length==3?74:125,child:btn(o,()=>check(o),gold,28))]);
+   return Column(children:[
+     group([for(final o in opts)SizedBox(width:opts.length==3?74:125,
+       child:AnimatedOpacity(opacity:excluded==o ? .24:1,duration:const Duration(milliseconds:370),
+         child:btn(o,excluded==o?null:()=>check(o),gold,28)))]),
+     if(opts.length==4&&gems>0)Padding(padding:const EdgeInsets.only(top:9),child:
+       btn(excluded==null?'✦ Фонарь':'Фонарь светит',excluded!=null?null:(){
+         pulse();effect('hint');
+         setState(()=>excluded=opts.where((s)=>s!=q['answer']).elementAt(index%3));
+       },mint,17))
+   ]);
  }
  bool get sound=>store.getBool('sound')??true;
  Future<void> effect(String name)async{
@@ -275,6 +321,11 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
                SafeArea(child:Padding(padding:const EdgeInsets.all(14),child:btn('‹ Назад',()=>Navigator.pop(ctx))))
              ])));
          },child:ExcludeSemantics(child:RepaintBoundary(child:gateScene(index,t,clock,award)))))),
+       if(!busy&&!showCode)Positioned(left:index.isEven?8:null,right:index.isEven?null:8,top:index.isEven?8:54,child:gemButton()),
+       if(friend>=0)Positioned(right:4,bottom:4,child:GestureDetector(onTap:celebrate,child:spirit(friend,84))),
+       if(burst>0&&friend>=0)Positioned.fill(child:IgnorePointer(child:TweenAnimationBuilder<double>(
+         key:ValueKey(burst),duration:const Duration(milliseconds:750),tween:Tween(begin:0.0,end:1.0),
+         builder:(c,x,v)=>CustomPaint(painter:x<1?SparkBurst(x):null)))),
        Positioned(left:3,bottom:3,child:bip(busy?[3,7,4][index%3]:note.startsWith('Почти')?2:showCode?5:note.isNotEmpty?1:0,94)),
        const Positioned(right:10,top:10,child:IgnorePointer(child:CircleAvatar(radius:17,backgroundColor:magicNight,
          child:Icon(Icons.zoom_in_rounded,color:gold))))
@@ -282,7 +333,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
  List<Widget> room()=>[
    Row(children:[btn('‹ Карта',()=>go('map'),Colors.white,17),Expanded(child:Column(children:[
      label(worlds[world],15,mint),label('Дверь ${index+1}',23,Colors.white)])),
-     Container(width:52,alignment:Alignment.center,child:label(icons[world],32))]),
+     SizedBox(width:52,child:hover(clock,world,figurine(6,world,52)))]),
    door(),
    TweenAnimationBuilder<double>(key:ValueKey(errors),duration:const Duration(milliseconds:350),
      tween:Tween(begin:0.0,end:1.0),builder:(context,t,child)=>Transform.translate(offset:Offset(errors==0?0:sin(t*pi*6)*8*(1-t),0),child:child),
@@ -291,15 +342,21 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
      const SizedBox(height:12),answers(),
      if(q['type']=='memory'&&!showCode)btn('Ещё раз',reveal,mint),
    ])))),
-   label(note.isEmpty?(q['input']=='quest'?'↻  Начать заново':'Бип рядом!'):note,17,Colors.white),
+   Container(key:messageKey,child:note.isEmpty?label(gems==0?'Коснись кристалла у двери!':'Бип рядом!',17,Colors.white):
+     TweenAnimationBuilder<double>(key:ValueKey(note),duration:const Duration(milliseconds:310),curve:Curves.easeOutBack,
+       tween:Tween(begin:.84,end:1.0),builder:(c,x,v)=>Transform.scale(scale:x,child:v),
+       child:Container(decoration:enamel(),padding:const EdgeInsets.all(10),child:Row(children:[
+         figurine(4,busy?7:note.startsWith('Почти')?2:1,54),
+         Expanded(child:label(note,18,Colors.white))
+       ])))),
    group([
-     btn('Подсказка ${3-hints}',hints>=3?null:(){if(hints<3){pulse();effect('hint');setState((){pose=0;note=q['hints'][hints++];});}},mint,18),
+     btn('Подсказка ${3-hints}',hints>=3?null:guide,mint,18),
      if(errors>=3)btn('Показать решение',()=>setState(()=>page='solution'),Colors.white,18)
    ])
  ];
  List<Widget> screen(){
    switch(page){
-     case 'intro':return [splash()];
+     case 'pets':return sanctuary();
      case 'settings':return [bip(4,126),crest('Настройки',36),
        btn(sound?'Звук включён':'Звук выключен',(){setState((){store.setBool('sound',!sound);});},mint),
        btn(music?'Музыка включена':'Музыка выключена',(){setState((){store.setBool('music',!music);});soundtrack();},Colors.white),
@@ -368,18 +425,23 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
            ]));
          }),
        ];
-     default:return lobby();
+     default:return [];
    }
  }
  @override
  Widget build(BuildContext context)=>PopScope(canPop:page=='start',
-   onPopInvokedWithResult:(didPop,result){if(!didPop&&!busy&&page!='intro')go(page=='map'?'start':page=='zoom'?'album':'map');},
+   onPopInvokedWithResult:(didPop,result){if(!didPop&&!busy&&page!='intro')go(page=='map'||page=='pets'?'start':page=='zoom'?'album':'map');},
    child:Scaffold(backgroundColor:magicNight,body:Stack(children:[
      Positioned.fill(child:Image.asset('assets/magic/5.webp',fit:BoxFit.cover,excludeFromSemantics:true)),
      if(page!='intro'&&page!='start')Positioned.fill(child:ColoredBox(color:magicNight.withAlpha(163))),
      Positioned.fill(child:ExcludeSemantics(child:RepaintBoundary(child:AnimatedBuilder(animation:clock,builder:(context,child)=>
        CustomPaint(painter:Atmosphere(clock.value,page=='room'?world:page=='map'?region:7)))))),
      SafeArea(child:IgnorePointer(ignoring:busy,child:LayoutBuilder(builder:(context,bounds)=>
+       page=='start'||page=='intro'?front(bounds):
+       page=='map'?Center(child:FittedBox(fit:BoxFit.scaleDown,child:SizedBox(width:min(406.0,bounds.maxWidth-16),
+         child:Column(mainAxisSize:MainAxisSize.min,children:[
+           for(final item in screen())Padding(padding:const EdgeInsets.symmetric(vertical:4),child:item)
+         ])))):
        SingleChildScrollView(key:page=='album'?const PageStorageKey('album'):ValueKey('$page$index'),child:ConstrainedBox(constraints:BoxConstraints(minHeight:bounds.maxHeight),
          child:Center(child:TweenAnimationBuilder<double>(
            duration:const Duration(milliseconds:330),curve:Curves.easeOutCubic,tween:Tween(begin:0.0,end:1.0),

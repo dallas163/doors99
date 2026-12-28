@@ -1,3 +1,4 @@
+from coach import coach
 from quests import puzzles
 from boards import boards, routes, switches
 from logic import remix
@@ -97,13 +98,14 @@ def generate(worlds=9, seed=99163):
                 add('two',f'Было {a} наборов по 6 деталей. Бип взял 4 детали. Сколько осталось?',a*6-4,'Сначала найди, сколько было.',f'{a} × 6 = {a*6}. Вычти 4, останется {a*6-4}.')
             add('bracket','(18 − 9) × 8 = ?',72,'Начни с разности.','18 − 9 = 9. Затем 9 × 8 = 72.')
             add('rebus','⭐ + ⭐ + 5 = 23\n⭐ = ?',9,'Вычти пять, потом раздели поровну.','23 − 5 = 18. Затем 18 : 2 = 9.',mode='keypad')
-    return puzzles(boards(remix(levels,seed),seed),seed)
+    return coach(puzzles(boards(remix(levels,seed),seed),seed))
 def validate(rows):
     expected=generate()
     assert len(rows)==len(expected)==99
     for i,(q,ref) in enumerate(zip(rows,expected),1):
         assert q['id']==i and q['world']==(i-1)//11+1,i
         assert q==ref, f'Комната {i}: задание не соответствует генератору мира'
+        assert len(set(q["hints"]))==len(q["hints"])==3 and all(h not in q["prompt"]+" "+q.get("rule","") and q["prompt"] not in h and h!=q["answer"] for h in q["hints"]),i
         for s in [q['prompt'],q['explain'],*q['hints'],q['answer'],*(q['options'] or [])]:
             assert s.strip() and not re.search('[a-zA-Z]',s),i
         o=q['options']
