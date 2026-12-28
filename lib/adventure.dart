@@ -76,7 +76,7 @@ extension Adventure on _Home {
      bip(0,125),
      Container(padding:const EdgeInsets.all(15),decoration:enamel(),
        child:Column(children:[
-         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[label('Пройдено $done из 99',17,Colors.white),label('$total ★',19,gold)]),
+         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Flexible(child:FittedBox(fit:BoxFit.scaleDown,child:label('Пройдено $done из 99',17,Colors.white))),const SizedBox(width:8),label('$total ★',19,gold)]),
          const SizedBox(height:10),ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:done/99,minHeight:9,color:mint,backgroundColor:Colors.white24)),
          const SizedBox(height:17),
          SizedBox(width:double.infinity,child:btn('Играть',(){pulse();go('map');},gold,28)),
