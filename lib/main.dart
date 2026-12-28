@@ -7,11 +7,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 part 'scene.dart';
+part 'quest.dart';
+part 'gate.dart';
 part 'adventure.dart';
 
 typedef Level = Map<String,dynamic>;
-const worlds=['Прихожая','Кухня','Библиотека','Лаборатория','Замок','Джунгли','Подводный мир','Космос','Башня роботов'];
-const icons=['🪴','🍰','📚','🧪','🏰','🌴','🐠','🪐','⚙️'];
+const worlds=['Небесная гавань','Долина лиан','Кристальная бездна','Риф сокровищ','Вулкан драконов','Город шестерёнок','Полярное сияние','Орбита комет','Цитадель радуги'];
+const icons=['🎈','🌴','💎','🐠','🐉','⚙️','❄️','🚀','🌈'];
 const ink=Color(0xff192755);
 const gold=Color(0xffffce54);
 const mint=Color(0xff75eed2);
@@ -79,7 +81,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    timer?.cancel();
    if(dest=='map'){
      final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
-     region=page=='start'?(next<0?8:next~/11):page=='win'?min(world+1,8):world;
+     region=(page=='start'||page=='gate'||page=='settings'||page=='album')?(next<0?8:next~/11):page=='win'?min(world+1,8):world;
    }
    setState((){page=dest;entry=note='';errors=hints=0;busy=false;showCode=false;});
  }
@@ -200,6 +202,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    ]);
  }
  Widget answers(){
+   if(q['input']=='quest')return Quest(q,check,(){pulse();effect('click');},key:ValueKey(index));
    if(q.containsKey('board'))return board();
    if(showCode)return label(q['answer'],38);
    if(q['input']=='keypad')return pad(check);
@@ -239,11 +242,13 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
    key:ValueKey(index),duration:const Duration(milliseconds:1350),
    tween:Tween(begin:0.0,end:busy?1.0:0.0),
    builder:(context,t,child)=>SizedBox(height:182,width:380,child:Stack(children:[
-     Positioned.fill(child:AnimatedBuilder(animation:clock,builder:(context,child)=>CustomPaint(painter:Portal(clock.value,Curves.easeInOut.transform(t),world,page=='start'?99:index+1,award)))),
-     if(page=='room')Positioned(left:4,bottom:0,child:bip(busy?3:note.startsWith('Почти')?2:note.isNotEmpty||showCode?1:0,83))
+     Positioned.fill(child:gateScene(index,t,clock,award)),
+     if(page=='room')Positioned(left:0,bottom:0,child:bip(busy?3:note.startsWith('Почти')?2:note.isNotEmpty||showCode?1:0,72))
    ])));
  List<Widget> room()=>[
-   group([btn('‹ Карта',()=>go('map'),Colors.white,18),label('Дверь ${index+1}',26,Colors.white)]),
+   Row(children:[btn('‹ Карта',()=>go('map'),Colors.white,17),Expanded(child:Column(children:[
+     label(worlds[world],15,mint),label('Дверь ${index+1}',23,Colors.white)])),
+     Container(width:52,alignment:Alignment.center,child:label(icons[world],32))]),
    door(),
    TweenAnimationBuilder<double>(key:ValueKey(errors),duration:const Duration(milliseconds:350),
      tween:Tween(begin:0.0,end:1.0),builder:(context,t,child)=>Transform.translate(offset:Offset(errors==0?0:sin(t*pi*6)*8*(1-t),0),child:child),
@@ -252,7 +257,7 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
      const SizedBox(height:12),answers(),
      if(q['type']=='memory'&&!showCode)btn('Ещё раз',reveal,mint),
    ])))),
-   label(note.isEmpty?'Бип рядом!':note,19,Colors.white),
+   label(note.isEmpty?(q['input']=='quest'?'↻  Начать заново':'Бип рядом!'):note,17,Colors.white),
    group([
      btn('Подсказка ${3-hints}',hints>=3?null:(){if(hints<3){pulse();effect('hint');setState(()=>note=q['hints'][hints++]);}},mint,18),
      if(errors>=3)btn('Показать решение',()=>setState(()=>page='solution'),Colors.white,18)
@@ -284,7 +289,14 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
      case 'room':return room();
      case 'solution':return [bip(1,112),label('Разберём вместе',27,Colors.white),label(q['explain'],28,Colors.white),
        btn('Понятно! +1 ⭐',(){page='room';check('',solved:true);})];
-     case 'win':return [bip(3,126),halo(label('🏆',84),180),label(index==98?'Все 99 дверей открыты!':'Мир пройден!',34,Colors.white),btn('Карта',()=>go('map'))];
+     case 'win':return [
+       label(index==98?'Все 99 дверей открыты!':'Мир пройден!',31,Colors.white),
+       label(worlds[world],23,gold),
+       halo(ClipRRect(borderRadius:BorderRadius.circular(26),child:SizedBox.square(dimension:166,
+         child:Stack(children:[Positioned(left:-347,top:-519,width:516,height:688,
+           child:Image.asset('assets/gates/$world.webp',fit:BoxFit.fill))]))),244),
+       label(index==98?'Артём, ты прошёл все девять миров!':'Впереди — ${worlds[world+1]}!',21,Colors.white),
+       bip(3,84),btn('Карта',()=>go('map'))];
      case 'sticker':return [label('Новая наклейка!',29,Colors.white),halo(label(stickers[total~/9-1],96),200),btn('Дальше',advance)];
      case 'album':return [btn('‹ Карта',()=>go('map')),label('Альбом • ${total~/9} из 33',26,Colors.white),
        for(int j=0;j<4;j++)...[
@@ -295,10 +307,29 @@ class _Home extends State<Home> with SingleTickerProviderStateMixin{
        final next=widget.levels.indexWhere((q)=>stars(q['id']-1)==0);
        final available=(next<0?99:next)-region*11;
        return [
-         group([btn('⌂',()=>go('start'),Colors.white),btn('Альбом',()=>go('album'),mint,17),label('$total ⭐',23,Colors.white),btn('⚙',()=>go('gate'),Colors.white)]),
-         group([btn('‹',region>0?()=>setState(()=>region--):null),SizedBox(width:170,child:label(worlds[region],20,Colors.white)),btn('›',region<8?()=>setState(()=>region++):null)]),
-         btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next))),
-         label('Мир ${region+1} из 9',16,mint),
+         Container(padding:const EdgeInsets.all(8),decoration:BoxDecoration(
+           color:ink.withAlpha(182),borderRadius:BorderRadius.circular(26),border:Border.all(color:Colors.white24)),
+           child:Row(children:[
+             btn('⌂',()=>go('start'),const Color(0xff9edbff),28),
+             const SizedBox(width:7),Expanded(child:btn('Альбом',()=>go('album'),mint,16)),
+             const SizedBox(width:7),Expanded(child:Container(height:58,alignment:Alignment.center,
+               decoration:BoxDecoration(color:gold,borderRadius:BorderRadius.circular(18)),
+               child:FittedBox(child:label('$total ★',19)))),
+             const SizedBox(width:7),btn('⚙',()=>go('gate'),const Color(0xffffb1d5),25)
+           ])),
+         Row(children:[
+           btn('‹',region>0?(){pulse();setState(()=>region--);}:null,tint(region),31),
+           Expanded(child:Column(children:[
+             label('МИР ${region+1}  /  9',14,mint),
+             AnimatedSwitcher(duration:const Duration(milliseconds:300),child:Text(worlds[region],
+               key:ValueKey(region),textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontSize:21,fontWeight:FontWeight.w900)))
+           ])),
+           btn('›',region<8?(){pulse();setState(()=>region++);}:null,tint(region),31)
+         ]),
+         ClipRRect(borderRadius:BorderRadius.circular(8),child:LinearProgressIndicator(
+           minHeight:7,value:List.generate(11,(j)=>stars(region*11+j)).where((v)=>v>0).length/11,
+           color:tint(region),backgroundColor:Colors.white24)),
+         SizedBox(width:double.infinity,child:btn(next<0?'Все двери открыты!':'Продолжить • ${next+1}',()=>play(max(0,next)),gold,21)),
          LayoutBuilder(builder:(context,bounds){
            final size=Size(bounds.maxWidth,449);
            final scores=List.generate(11,(j)=>stars(region*11+j));

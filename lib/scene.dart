@@ -47,53 +47,6 @@ void sky(Canvas c,Size s,double t,Color col){
    c.drawCircle(p,1+sin(t*2*pi+i)*.8,Paint()..color=Colors.white70);
  }
 }
-class Portal extends CustomPainter{
- final double t,open;
- final int w,id,award;
- Portal(this.t,this.open,this.w,this.id,this.award);
- @override
- void paint(Canvas c,Size s){
-   final col=tint(w),theta=t*2*pi;
-   sky(c,s,t,col);
-   final m=Model(c,Offset(s.width*.52,s.height*.53),min(s.width/356,s.height/198),.18*sin(theta)-.12,.24-.12*open);
-   m.box(0,-65,0,254,15,123,shade(col,-.55));
-   m.box(0,-54,0,262,8,128,col);
-   for(int i=-2;i<=2;i++){m.box(i*48,-49,28,44,2,52,shade(col,.3));}
-   for(final k in [-1.0,1.0]){
-     m.box(96*k,-23,-30,29,60,28,shade(col,-.34));
-     m.box(96*k,10,-30,35,7,35,gold);
-     m.box(96*k,34+sin(theta+k)*5,-30,21,21,21,Colors.white,angle:theta*k);
-     words(c,icons[w],m.point(96*k,35+sin(theta+k)*5,-15),18,Colors.white);
-   }
-   m.box(0,7,-9,116,118,22,ink);
-   m.box(0,7,3,96,108,5,mint);
-   for(final k in [-1.0,1.0]){
-     m.box(k*54,7,7,12,116,22,Colors.white);
-     m.box(k*54,7,20,5,92,4,col);
-   }
-   m.box(0,69,4,125,14,30,gold);
-   final a=open*1.72;
-   void panel(double u,double y,double v,double width,double height,double depth,Color color){
-     m.box(-46+u*cos(a)-v*sin(a),y,11+u*sin(a)+v*cos(a),width,height,depth,color,angle:a);
-   }
-   panel(46,6,0,92,108,8,const Color(0xfffc634b));
-   panel(46,18,5,72,65,4,const Color(0xffb63664));
-   panel(78,-19,8,10,10,9,gold);
-   if(open<.65){
-     c.save();
-     c.translate(m.point(-46+46*cos(a)-8*sin(a),17,11+46*sin(a)+8*cos(a)).dx,m.point(0,17,20+46*sin(a)).dy);
-     c.scale(cos(a),1);
-     words(c,'$id',Offset.zero,31,Colors.white);
-     c.restore();
-   }else{words(c,'★'*award,m.point(0,8,16),21,ink);}
-   if(open>0)for(int i=0;i<44;i++){
-     c.drawCircle(Offset((i*37.2)%s.width,(i*71+open*220)%s.height),3,Paint()..color=[gold,mint,Colors.pinkAccent][i%3]);
-   }
- }
- @override
- bool shouldRepaint(Portal old)=>true;
-}
-
 Offset node(Size s,int j,double t){
  final row=j~/3;
  final col=row.isEven?j%3:2-j%3;
@@ -117,7 +70,11 @@ class RouteScene extends CustomPainter{
    for(int j=0;j<11;j++){
      final p=node(s,j,t),locked=j>unlocked,current=j==unlocked;
      final m=Model(c,p+const Offset(0,23),min(1.0,s.width/345),.29+.12*sin(2*pi*t+j),.39);
-     final col=locked?const Color(0xff797aa0):current?gold:tint(w);
+     final hue=Color.lerp(tint(w),tint((w+2)%9),(j%3)*.22)!;
+     final col=locked?shade(hue,-.42):current?gold:hue;
+     if(current){
+       c.drawCircle(p,43+sin(t*pi*4)*4,Paint()..color=gold.withAlpha(100)..style=PaintingStyle.stroke..strokeWidth=4);
+     }
      m.box(0,-5,0,63,18,49,shade(col,-.32));
      m.box(0,6,0,72,8,56,col);
      m.box(0,36,-4,45,54,13,ink);
@@ -126,7 +83,11 @@ class RouteScene extends CustomPainter{
      words(c,'${w*11+j+1}',m.point(0,40,11),19,locked?Colors.white:ink);
      words(c,locked?'🔒':scores[j]==0?'▶':'★'*scores[j],m.point(0,18,16),13,ink);
    }
-   words(c,icons[w],Offset(s.width*.2,380),40,Colors.white);
+   final medallion=Offset(s.width*.2,380+sin(2*pi*t)*4);
+   c.drawCircle(medallion,38,Paint()..color=tint(w).withAlpha(80));
+   c.drawArc(Rect.fromCircle(center:medallion,radius:36),-pi/2,2*pi*scores.where((n)=>n>0).length/11,false,
+     Paint()..color=gold..strokeWidth=4..style=PaintingStyle.stroke);
+   words(c,icons[w],medallion,34,Colors.white);
  }
  @override
  bool shouldRepaint(RouteScene old)=>true;

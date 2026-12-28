@@ -54,10 +54,10 @@ void main(){
    await t.pump();
    await t.tap(find.text('›'));
    await t.pump(const Duration(milliseconds:500));
-   expect(find.text('Кухня'),findsOneWidget);
+   expect(find.text('Долина лиан'),findsOneWidget);
    await t.tap(find.bySemanticsLabel('Комната 12'));
    await t.pump();
-   expect(find.text('Кухня'),findsOneWidget);
+   expect(find.text('Долина лиан'),findsOneWidget);
    await t.tap(find.text('‹'));
    await t.pump(const Duration(milliseconds:650));
    await t.tap(find.bySemanticsLabel('Комната 1'));
@@ -87,7 +87,14 @@ void main(){
        await t.tap(item);
        await t.pump();
      }
-     if(level['input']=='maze'){
+     if(level['input']=='quest'){
+       if(level['type']=='echo')await t.pump(const Duration(seconds:6));
+       for(final i in level['steps']){await tapKey('move$i');await t.pump(const Duration(milliseconds:240));}
+       await press(level['type']=='program'?'Запуск':'Проверить');
+       if(level['type']=='program'){
+         for(final _ in level['steps']){await t.pump(const Duration(milliseconds:300));}
+       }
+     }else if(level['input']=='maze'){
        int pos=0;
        for(final ch in a.split('')){
          pos+=const {'↑':-3,'→':1,'↓':3,'←':-1}[ch]!;
